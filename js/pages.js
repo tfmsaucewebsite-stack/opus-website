@@ -152,7 +152,7 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
   <section class="section wrap dark" data-theme="dark" aria-labelledby="f-h" style="padding-top:0">
     <div class="faq-wrap">
       <h2 class="h2" id="f-h">FAQs</h2>
-      <div>${faqList(DATA.faqs.slice(0,6),'hf')}<div class="faq-more">${pill('#/faqs','All questions')}</div></div>
+      <div>${faqList(DATA.faqs,'hf')}</div>
     </div>
   </section>
 
