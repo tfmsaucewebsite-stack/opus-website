@@ -46,6 +46,10 @@
         c.innerHTML = '<img src="' + (/^https?:/.test(src) ? src : P + src + '.webp') + '" alt="" loading="lazy" decoding="async">';
         m.appendChild(c); place(c, k, deck.length); return c;
       });
+      // ambient background: a blurred copy of the front card fills the panel
+      var bg = document.createElement('span'); bg.className = 'deck-bg'; bg.setAttribute('aria-hidden','true');
+      function paint(c){ var u = c.querySelector('img').src; bg.style.backgroundImage = 'url("' + u + '")'; }
+      m.insertBefore(bg, m.firstChild); paint(cards[0]);
       if(reduce) return;
       var order = cards.map(function(_, k){ return k; }), on = false;
       new IntersectionObserver(function(es){ on = es[0].isIntersecting; }).observe(m);
@@ -55,6 +59,7 @@
         front.classList.add('deck-out');                  // lift off the top…
         order = order.map(function(k){ return (k - 1 + cards.length) % cards.length; });
         cards.forEach(function(c, j){ if(c !== front) place(c, order[j], cards.length); });
+        paint(cards[order.indexOf(0)]);
         setTimeout(function(){                              // …and slide in at the back
           front.classList.remove('deck-out');
           place(front, cards.length - 1, cards.length);
