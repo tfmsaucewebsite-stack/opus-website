@@ -27,7 +27,6 @@
     var s = SLOTS[k % SLOTS.length];
     c.style.transform = 'translate(-50%,-50%) translate(' + s[0] + '%,' + s[1] + '%) rotate(' + s[2] + 'deg) scale(' + s[3] + ')';
     c.style.zIndex = n - k;
-    c.style.filter = k ? 'blur(' + (3 + k * .5).toFixed(1) + 'px) brightness(.7)' : 'none'; // only the front card is in focus
   }
 
   function build(){
