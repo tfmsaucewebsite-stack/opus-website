@@ -31,3 +31,16 @@
 .tag-btn:hover,.tag-btn:focus-visible{transform:translateY(-3px) scale(1.08);background:#000;color:#fff;border-color:#000;box-shadow:0 8px 18px rgba(0,0,0,.18)}
 .tag-btn:active{transform:translateY(0) scale(.97);box-shadow:none}
 @media (prefers-reduced-motion:reduce){.tag-btn{transition:background-color .2s,color .2s}.tag-btn:hover{transform:none}}
+/* the same pop on every tag across the site */
+.tag{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,background-color .2s,color .2s,border-color .2s}
+.tag:hover{transform:translateY(-3px) scale(1.08);background:#000;color:#fff;border-color:#000;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.dark .tag:hover,.site-footer .tag:hover{background:#fff;color:#000;border-color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+/* header 3D buttons pop too */
+.btn3d{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease-out,background-color .2s,color .2s}
+.btn3d:hover{transform:translateY(-5px) scale(1.07)}
+/* pill buttons and round buttons get a small pop */
+.pill.kb{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.pill.kb:hover{transform:scale(1.05)}
+.round{transition:transform .25s cubic-bezier(.34,1.56,.64,1),background-color .2s,color .2s,border-color .2s}
+.round:hover{transform:scale(1.1)}
+@media (prefers-reduced-motion:reduce){.tag:hover,.btn3d:hover,.pill.kb:hover,.round:hover{transform:none}}
