@@ -20,3 +20,5 @@
 @media (prefers-reduced-motion:reduce){.btn3d{transition:none}}
 /* make room: hide the small note on medium screens */
 @media (min-width:1100px) and (max-width:1399px){.hdr-note{display:none}}
+/* the header buttons replace the menu button on wide screens */
+@media (min-width:1100px){.hdr .menu-btn{display:none}}
