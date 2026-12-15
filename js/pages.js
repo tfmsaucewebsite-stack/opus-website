@@ -62,7 +62,7 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
         <li><b>360°</b>Creative services</li>
         <li><b>Dhaka</b>Khilgaon, Road 2</li>
       </ul>
-      <div class="hero-intro"><h1>${esc(DATA.tagline)}</h1> ${esc(DATA.heroText)}</div>
+      <h1 class="sr-only">${esc(DATA.tagline)}</h1>
     </div>
   </section>
 
