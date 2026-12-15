@@ -1,0 +1,90 @@
+/* ==========================================================
+   "CURRENT" look, from the KOTA news design guide:
+   off-white paper, near-black ink, purple links, lime labels,
+   Space Grotesk headlines, dark masthead bar.
+   ========================================================== */
+:root{
+  --bg:#FAF9F6;
+  --ink:#191622;
+  --paper:#FFFFFF;
+  --muted:#4d4a57;
+  --line:rgba(25,22,34,.14);
+  --purple:#5430C8;
+  --lime:#E0FB70;
+  --urgent:#AA233B;
+  --lav:#EAE6FB;
+  --surface-dark:#191622;
+  --hdr:64px;
+  --f-display:'Space Grotesk Variable','Inter Tight Variable',Arial,sans-serif;
+  --f-text:'Space Grotesk Variable','Inter Tight Variable',Arial,sans-serif;
+}
+body{background:var(--bg);color:var(--ink);letter-spacing:0}
+#aura{display:none!important}
+
+/* headings: bold grotesk, sentence case */
+h1,h2,h3,.h2,.h3,.page-title,.giant,.svc-card h3,.hero-type{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em;color:inherit}
+.giant{text-transform:none}
+.hero-type{letter-spacing:-.035em;line-height:.95}
+
+/* links: purple, underline grows in 160ms */
+main a:not(.pill):not(.tile):not(.gal-item):not([class*=card]){color:var(--purple);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:text-decoration-thickness .16s,text-underline-offset .16s}
+main a:not(.pill):not(.tile):not(.gal-item):not([class*=card]):hover{text-decoration-thickness:3px;text-underline-offset:2px}
+
+/* masthead: dark bar, lime small caps */
+.hdr{height:var(--hdr);background:var(--ink);pointer-events:auto;border-bottom:3px solid var(--purple)}
+.hdr .hdr-logo img,.hdr.on-dark .hdr-logo img,.hdr.menu-open .hdr-logo img{filter:none;height:34px}
+.hdr .hdr-note,.hdr.on-dark .hdr-note{color:var(--lime);font-weight:700;font-size:.78rem;letter-spacing:.06em}
+.hdr .hdr-note a{color:var(--lime)}
+.hdr .menu-btn,.hdr.on-dark .menu-btn{width:44px;height:44px;border-radius:6px;border:0;background:var(--lime)}
+.hdr .menu-btn span,.hdr.on-dark .menu-btn span{background:var(--ink)}
+.hdr .wordmark{color:#fff}
+
+/* buttons: purple, lime on hover; square-ish like the guide */
+.pill.kb .kb-bd{border-radius:8px;border-width:2px}
+.pill-solid.kb .kb-bd,.hdr.on-dark .pill-solid.kb .kb-bd,.float-cta.on-dark.kb .kb-bd{background:var(--purple)}
+.pill-solid.kb,.hdr.on-dark .pill-solid.kb,.float-cta.on-dark.kb{color:var(--purple)}
+.pill-solid.kb .kb-in,.hdr.on-dark .pill-solid.kb .kb-in,.float-cta.on-dark.kb .kb-in{color:#fff}
+.pill-solid.kb:hover .kb-bd{background:var(--lime)}
+.pill-solid.kb:hover .kb-in{color:var(--ink)}
+.hdr .pill-solid.kb .kb-bd{background:var(--lime)}
+.hdr .pill-solid.kb .kb-in{color:var(--ink)}
+.hdr .pill-solid.kb:hover .kb-bd{background:#fff}
+.pill:not(.pill-solid){color:var(--purple)}
+.dark .pill:not(.pill-solid),.site-footer .pill:not(.pill-solid),.cta .pill:not(.pill-solid){color:var(--lime)}
+
+/* tags become lime labels */
+.tag{border:0;background:var(--lime);color:var(--ink);border-radius:4px;font-weight:600}
+.dark .tag{background:var(--lime);color:var(--ink)}
+
+/* cards and panels: white paper with a thin rule, small radius */
+.svc-card,.stat{border-radius:12px;box-shadow:none;border:1px solid var(--line)}
+.svc-card{background:var(--paper)}
+.svc-media.deck{border-radius:10px!important;background:var(--ink)}
+.stat{background:var(--paper)!important;color:var(--ink)!important}
+.stat:nth-child(2){background:var(--lav)!important}
+.stat:nth-child(3){background:var(--lime)!important}
+.stat:nth-child(4){background:var(--purple)!important;color:#fff!important}
+.stat .stat-num,.ft-mail a{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:inherit!important;animation:none!important;font-weight:700}
+.quote-card{border-radius:12px}
+
+/* dark areas use the ink colour; CTA uses purple */
+.dark,.site-footer{background:var(--ink)!important}
+.site-footer{border-top:6px solid var(--purple)}
+.site-footer::after,.cta::after{display:none}
+.ft-mail a{color:var(--lime)!important}
+.cta{background:var(--purple)!important;border-radius:12px}
+
+/* section headings get the guide's purple rule underneath */
+.section .h2{padding-bottom:.35em;border-bottom:3px solid var(--purple);display:inline-block}
+
+/* menu: white sheet, ink links, purple hover */
+.menu{border-radius:12px}
+.menu nav a{font-family:var(--f-display);font-weight:700}
+.menu nav a:hover{color:var(--purple)}
+
+/* client logo wall: rule-separated tiles */
+.logos img{border-radius:8px!important;border:1px solid var(--line)}
+
+@media (max-width:767px){
+  .hdr .hdr-note{display:none}
+}
