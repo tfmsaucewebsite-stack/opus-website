@@ -15,3 +15,19 @@
   }
   mark(); addEventListener('hashchange', mark);
 })();
+
+/* Hide the header while scrolling down; bring it back on scroll up or near the top */
+(function(){
+  var hdr = document.getElementById('hdr'); if(!hdr) return;
+  var last = window.scrollY, ticking = false;
+  function update(){
+    ticking = false;
+    var y = window.scrollY, d = y - last;
+    if(document.documentElement.classList.contains('menu-open') || hdr.classList.contains('menu-open') || y < 80) hdr.classList.remove('hdr-hidden');
+    else if(d > 6) hdr.classList.add('hdr-hidden');
+    else if(d < -6) hdr.classList.remove('hdr-hidden');
+    if(Math.abs(d) > 6 || y < 80) last = y;
+  }
+  addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
+  hdr.addEventListener('focusin', function(){ hdr.classList.remove('hdr-hidden'); });
+})();
