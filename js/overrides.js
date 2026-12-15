@@ -2,7 +2,6 @@
 DATA.partners = Array.from({length:30},(_,i)=>`https://opusbd.com/partners/Partners-${String(i+1).padStart(2,'0')}.svg`);
 DATA.partnerNames[17] = `MCL`; DATA.partnerNames[24] = `Probashi Palli Group`; DATA.partnerNames[28] = `Siraj Bhorsha Group`;
 DATA.faqs = [
-  [`What does Opus Communications do?`,`We’re a full-service marketing and communications agency. We help brands develop their strategy and bring it to life through branding, advertising, digital marketing, content production, events, and exhibitions.`],
   [`What types of clients do you work with?`,`We work with businesses and organizations across the corporate, financial, industrial, government, and consumer sectors. We support everything from brand launches to ongoing marketing and communications.`],
   [`Do you handle complete 360-degree campaigns?`,`Yes. We manage the full campaign, from strategy and creative concept through design, production, launch, and on-ground activation. We coordinate each stage so your brand message stays consistent across channels.`],
   [`Can you manage events and exhibitions?`,`Yes. We handle event planning, exhibition stall design and fabrication, venue branding, setup, and on-site coordination. We can also support product launches and brand activations.`],
@@ -10,7 +9,8 @@ DATA.faqs = [
   [`Do you handle digital and social media marketing?`,`Yes. We plan social media content and create graphics, videos, and campaign assets tailored to your brand, audience, and platforms.`],
   [`Do you produce videos, OVCs, and motion graphics?`,`Yes. We produce online video commercials (OVCs), informational videos, and motion graphics. We also handle video editing and post-production for campaigns and events.`],
   [`How does a new project start?`,`Tell us about your business, audience, goals, and timeline. We’ll discuss what you need, agree on the scope and deliverables, and develop a creative direction for your approval.`],
-  [`Can you support long-term brand communication?`,`Yes. We work with brands on an ongoing basis, helping plan campaigns, create digital content, and support events. We keep your messaging and visual identity consistent across channels.`]
+  [`Can you support long-term brand communication?`,`Yes. We work with brands on an ongoing basis, helping plan campaigns, create digital content, and support events. We keep your messaging and visual identity consistent across channels.`],
+  [`How can I contact you?`,`Email us at info@opusbd.com or opusbd1@gmail.com, call +880 1711 387708 or 01753366771, or visit us at R-4, H-145 (4th floor), Mohakhali DOHS, Dhaka-1212.`]
 ];
 /* Service cards, in display order */
 DATA.services = [
