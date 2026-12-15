@@ -36,3 +36,5 @@ DATA.services = [
     img:`assets/photos/service-dev.webp`,
     items:[`Business websites`,`Landing pages`,`Mobile & desktop apps`,`Dashboards`,`Technical support`] }
 ];
+/* Stats: third box now counts projects */
+DATA.stats = DATA.stats.map(function(s){ return s[0] === '7' ? ['500+', 'Projects delivered for brands across Bangladesh.'] : s; });
