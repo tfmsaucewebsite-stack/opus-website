@@ -1,0 +1,37 @@
+/* Colour client logos, served from opusbd.com */
+DATA.partners = Array.from({length:30},(_,i)=>`https://opusbd.com/partners/Partners-${String(i+1).padStart(2,'0')}.svg`);
+DATA.partnerNames[17] = `MCL`; DATA.partnerNames[24] = `Probashi Palli Group`; DATA.partnerNames[28] = `Siraj Bhorsha Group`;
+DATA.faqs = [
+  [`What does Opus Communications do?`,`We’re a full-service marketing and communications agency. We help brands develop their strategy and bring it to life through branding, advertising, digital marketing, content production, events, and exhibitions.`],
+  [`What types of clients do you work with?`,`We work with businesses and organizations across the corporate, financial, industrial, government, and consumer sectors. We support everything from brand launches to ongoing marketing and communications.`],
+  [`Do you handle complete 360-degree campaigns?`,`Yes. We manage the full campaign, from strategy and creative concept through design, production, launch, and on-ground activation. We coordinate each stage so your brand message stays consistent across channels.`],
+  [`Can you manage events and exhibitions?`,`Yes. We handle event planning, exhibition stall design and fabrication, venue branding, setup, and on-site coordination. We can also support product launches and brand activations.`],
+  [`Do you provide branding and design services?`,`Yes. We develop brand strategies, logos, visual identities, and brand guidelines. We also design packaging, brochures, signage, and other marketing materials.`],
+  [`Do you handle digital and social media marketing?`,`Yes. We plan social media content and create graphics, videos, and campaign assets tailored to your brand, audience, and platforms.`],
+  [`Do you produce videos, OVCs, and motion graphics?`,`Yes. We produce online video commercials (OVCs), informational videos, and motion graphics. We also handle video editing and post-production for campaigns and events.`],
+  [`How does a new project start?`,`Tell us about your business, audience, goals, and timeline. We’ll discuss what you need, agree on the scope and deliverables, and develop a creative direction for your approval.`],
+  [`Can you support long-term brand communication?`,`Yes. We work with brands on an ongoing basis, helping plan campaigns, create digital content, and support events. We keep your messaging and visual identity consistent across channels.`]
+];
+/* Service cards, in display order */
+DATA.services = [
+  { name:`Branding, Packaging & Print`, short:`Brand strategy, logos, packaging, brochures, signage and corporate gifts.`,
+    why:`A clear brand system gives every communication a stronger foundation, from first impression to long-term recognition.`,
+    img:`assets/photos/service-brand.webp`,
+    items:[`Brand strategy`,`Logos`,`Packaging`,`Brochures`,`Signage`,`Corporate gifts`] },
+  { name:`Advertising & Digital Marketing`, short:`TV commercials (TVCs), online video ads (OVCs), motion graphics, social media content and digital campaigns.`,
+    why:`Strong creative work turns brand messages into memorable campaigns that reach audiences on screen and online.`,
+    img:`assets/photos/service-creative.webp`,
+    items:[`TV commercials (TVCs)`,`Online video ads (OVCs)`,`Motion graphics`,`Social media content`,`Digital campaigns`] },
+  { name:`3D Design & Visualization`, short:`3D design and realistic renders for products, interiors and building exteriors.`,
+    why:`Realistic renders let you see and approve a product, space or building before anything is made.`,
+    img:`assets/portfolio/3d/3d-01.webp`,
+    items:[`Product renders`,`Interior visualization`,`Building exteriors`] },
+  { name:`Events & Exhibition Stands`, short:`Event planning, stage design, exhibition stand design and fabrication, venue branding and on-site setup.`,
+    why:`Live experiences make brands tangible, turning exhibitions and events into memorable extensions of the brand story.`,
+    img:`assets/photos/service-events.webp`,
+    items:[`Event planning`,`Stage design`,`Stand design & fabrication`,`Venue branding`,`On-site setup`] },
+  { name:`Websites, Apps & Software`, short:`Business websites, landing pages, mobile and desktop apps, dashboards and technical support.`,
+    why:`Reliable software helps teams work faster, serve customers better, and turn digital touchpoints into measurable business tools.`,
+    img:`assets/photos/service-dev.webp`,
+    items:[`Business websites`,`Landing pages`,`Mobile & desktop apps`,`Dashboards`,`Technical support`] }
+];

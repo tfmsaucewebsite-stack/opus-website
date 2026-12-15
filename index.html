@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opus Communications | Full-Service Marketing Agency in Dhaka</title>
+<meta name="description" content="Opus Communications is a full-service marketing agency in Dhaka creating brand strategy, design, campaigns, events, exhibitions, production, and digital communication since 2012.">
+<meta property="og:title" content="Opus Communications | Full-Service Marketing Agency in Dhaka">
+<meta property="og:description" content="Brand strategy, creative advertising, digital marketing, software, activation, events and exhibitions — from idea to impact.">
+<meta property="og:image" content="https://opus-dev.pages.dev/images/og/home-og.jpg">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter-tight@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/syne@5/index.css">
+<script>
+/* If an image can't load (offline, blocked preview), show a tidy Opus-coloured panel instead of a broken icon. */
+document.addEventListener('error', function(e){
+  var t = e.target; if(!(t instanceof HTMLImageElement)) return;
+  if(t.closest('.hdr-logo, .ft-top')){ var s=document.createElement('span'); s.className='wordmark'; s.textContent='Opus'; t.replaceWith(s); return; }
+  t.classList.add('img-missing');
+  if(!t.closest('.logos, .slide-step')) t.parentElement.classList.add('ph');
+}, true);
+</script>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/smooth.css">
+<link rel="stylesheet" href="css/kota.css">
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="aura" aria-hidden="true"></canvas>
+
+<header class="hdr" id="hdr">
+  <a class="hdr-logo" href="#/" aria-label="Opus Communications home"><img src="assets/logo-white.png" alt="Opus Communications" width="150" height="44"></a>
+  <p class="hdr-note">Dhaka, since 2012. <a href="tel:+8801711387708">Call us</a></p>
+  <div class="hdr-actions">
+    <a class="pill pill-solid" href="#/contact">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="menu-scrim" id="scrim"></div>
+<aside class="menu" id="menu" aria-label="Site menu">
+  <nav id="menuNav"></nav>
+  <div class="menu-foot">
+    <a href="tel:+8801711387708">+880 1711 387708</a>
+    <a href="tel:+8801911484826">+880 1911 484826</a>
+    <a href="mailto:opusbd1@gmail.com">opusbd1@gmail.com</a>
+  </div>
+</aside>
+<a class="pill pill-solid float-cta" id="floatCta" href="#/contact">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+
+<main id="main" tabindex="-1"></main>
+<footer class="site-footer" id="footer" data-theme="dark"></footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <div class="lb-inner">
+    <div class="lb-img"><img id="lbImg" alt=""></div>
+    <div class="lb-bar">
+      <p id="lbCap"></p>
+      <div class="lb-nav">
+        <button class="round" id="lbPrev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="round" id="lbNext" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <button class="round" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/overrides.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="js/smooth.js"></script>
+<script src="js/kota.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>
