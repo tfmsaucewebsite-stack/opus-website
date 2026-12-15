@@ -256,7 +256,7 @@ main,footer{position:relative;z-index:1}
 .faq-a>div{overflow:hidden}
 .faq-a p{padding:0 0 26px 38px;max-width:60ch;color:var(--muted)}
 .dark .faq-a p{color:rgba(255,255,255,.7)}
-.faq-q[aria-expanded="true"]+.faq-a{grid-template-rows:1fr}
+.faq-q[aria-expanded="true"]+.faq-a,.faq-item:has(.faq-q[aria-expanded="true"]) .faq-a{grid-template-rows:1fr}
 .faq-more{margin-top:32px}
 
 /* big CTA */

@@ -2,6 +2,7 @@
 DATA.partners = Array.from({length:30},(_,i)=>`https://opusbd.com/partners/Partners-${String(i+1).padStart(2,'0')}.svg`);
 DATA.partnerNames[17] = `MCL`; DATA.partnerNames[24] = `Probashi Palli Group`; DATA.partnerNames[28] = `Siraj Bhorsha Group`;
 DATA.faqs = [
+  [`What does Opus Communications do?`,`We\u2019re a full-service marketing and communications agency. We help brands develop their strategy and bring it to life through branding, advertising, digital marketing, content production, events, and exhibitions.`],
   [`What types of clients do you work with?`,`We work with businesses and organizations across the corporate, financial, industrial, government, and consumer sectors. We support everything from brand launches to ongoing marketing and communications.`],
   [`Do you handle complete 360-degree campaigns?`,`Yes. We manage the full campaign, from strategy and creative concept through design, production, launch, and on-ground activation. We coordinate each stage so your brand message stays consistent across channels.`],
   [`Can you manage events and exhibitions?`,`Yes. We handle event planning, exhibition stall design and fabrication, venue branding, setup, and on-site coordination. We can also support product launches and brand activations.`],
