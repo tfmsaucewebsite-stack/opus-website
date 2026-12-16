@@ -75,3 +75,16 @@
   -webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 62%,transparent 100%);
           mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 62%,transparent 100%)}
 .stat{-webkit-mask-image:radial-gradient(ellipse 85% 95% at 50% 45%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 85% 95% at 50% 45%,#000 72%,transparent 100%)}
+/* phone + tablet: same header buttons as desktop, in one horizontal row under the logo */
+@media (max-width:1099px){
+  :root{--hdr:132px}
+  .hdr{flex-wrap:wrap;align-content:center;row-gap:12px;column-gap:16px}
+  .hdr .hdr-note{display:none}
+  .hdr .menu-btn{display:none}
+  .topnav{display:flex;order:3;flex:0 0 100%;margin:0 calc(var(--pad) * -1);padding:6px var(--pad) 10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .topnav::-webkit-scrollbar{display:none}
+  .btn3d{flex:none;height:38px;padding:0 15px;font-size:.9rem}
+  /* home hero: no tall empty gap, title sits right under the header */
+  .hero{min-height:auto;justify-content:flex-start;padding-top:calc(var(--hdr) + clamp(40px,10vw,90px))}
+}
+@media (min-width:700px) and (max-width:1099px){ .topnav{justify-content:flex-start} }
