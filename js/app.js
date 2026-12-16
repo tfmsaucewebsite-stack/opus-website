@@ -233,11 +233,14 @@ route();
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const uR = gl.getUniformLocation(pr,'r'), uT = gl.getUniformLocation(pr,'t'), uS = gl.getUniformLocation(pr,'s');
-  const SCALE = .45; // render small, let CSS stretch it — the colour field is soft anyway
+  const SCALE = (matchMedia('(pointer:coarse)').matches || innerWidth < 900) ? .28 : .4; // render small, let CSS stretch it — the colour field is soft anyway
   const size = () => { c.width = Math.max(2, innerWidth*SCALE|0); c.height = Math.max(2, innerHeight*SCALE|0); gl.viewport(0,0,c.width,c.height); };
-  size(); addEventListener('resize', size);
+  size(); let lw = innerWidth; addEventListener('resize', () => { if(Math.abs(innerWidth-lw) > 40 || !c.width){ lw = innerWidth; size(); } });
   let sm = 0;
+  let last = 0; const STEP = 1000/30;
   const frame = ts => {
+    if(!reduce && (document.hidden || ts - last < STEP)){ requestAnimationFrame(frame); return; }
+    last = ts;
     const target = Math.min(1.5, scrollY / Math.max(1, innerHeight*4));
     sm += (target - sm) * .05;
     gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, reduce ? 40 : ts/1000 + 40); gl.uniform1f(uS, sm);

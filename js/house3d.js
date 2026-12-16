@@ -127,7 +127,7 @@ function buildHouse(env,R){
   B(0.6,4.5,6.96,7.0,-2.2,0.05,M.wood,RF);[1.5,2.6,3.7].forEach(x=>B(x-0.08,x+0.08,6.93,6.96,-0.7,-0.54,M.lamp,RF));B(-1.4,1.2,7.55,7.78,-5.0,-3.6,M.trim,RF);
   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
   [M.base,M.grass,M.walk,M.road,M.line,M.drive,M.rail].forEach(m=>model.traverse(o=>{if(o.isMesh&&o.material===m)o.castShadow=false;}));
-  const sun=new THREE.DirectionalLight(0xffffff,2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+  const sun=new THREE.DirectionalLight(0xffffff,2);sun.castShadow=true;sun.shadow.mapSize.set(matchMedia('(pointer:coarse)').matches?1024:2048, matchMedia('(pointer:coarse)').matches?1024:2048);
   Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:1,far:70});sun.shadow.bias=-0.0007;sun.shadow.normalBias=0.02;sun.shadow.camera.updateProjectionMatrix();
   sun.target.position.set(0,0,-1);s.add(sun,sun.target);
   const hemi=new THREE.HemisphereLight(0xffffff,0x333333,0.5);s.add(hemi);
@@ -150,7 +150,7 @@ function initViewer(root){
   const setSky=k=>$$(".h3d-sky",vp).forEach(el=>el.classList.toggle("on",el.classList.contains(k)));
   let ok=false;try{const c=document.createElement("canvas");ok=!!(window.THREE&&(c.getContext("webgl")||c.getContext("experimental-webgl")));}catch(e){}
   if(!ok){canvas.remove();const img=document.createElement("img");img.src=IMG.final;img.alt="Final render of the residence";img.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover";vp.appendChild(img);tools.hidden=true;return;}
-  const R=mkRenderer(canvas);R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  const R=mkRenderer(canvas);R.setPixelRatio(Math.min(devicePixelRatio||1, matchMedia('(pointer:coarse)').matches?1.5:2));
   const env=makeEnv(R),Hs=buildHouse(env,R);
   const meshes=[];Hs.model.traverse(o=>{if(o.isMesh){o.userData.mat=o.material;meshes.push(o);}});
   let tris=0;meshes.forEach(o=>{const g=o.geometry;tris+=(g.index?g.index.count:g.attributes.position.count)/3;});
@@ -229,12 +229,17 @@ function initCompare(root){
   $("#h3dOrbit",root).addEventListener("click",()=>{if(ctl)ctl.setView("street");$("#h3dVp",root).scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"});});
 }
 
+let threeP=null;
+function loadThree(){ if(window.THREE) return Promise.resolve(); if(!threeP) threeP=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);}); return threeP; }
 function mount(){
   cleanup.forEach(f=>{try{f();}catch(e){}});cleanup=[];ctl=null;
   const slot=document.getElementById("house3d");if(!slot||slot.dataset.ready)return;
   slot.dataset.ready="1";slot.innerHTML=HTML;
   initCompare(slot);
-  try{initViewer(slot);}catch(e){console.error(e);}
+  const vp=$("#h3dVp",slot);
+  const io=new IntersectionObserver(es=>{ if(!es.some(e=>e.isIntersecting)) return; io.disconnect();
+    loadThree().then(()=>{ if(document.body.contains(vp)) try{initViewer(slot);}catch(e){console.error(e);} }).catch(()=>{}); },{rootMargin:"600px 0px"});
+  io.observe(vp); cleanup.push(()=>io.disconnect());
 }
 function check(){const s=document.getElementById("house3d");if(s&&!s.dataset.ready)mount();else if(!s&&cleanup.length){cleanup.forEach(f=>{try{f();}catch(e){}});cleanup=[];}}
 new MutationObserver(check).observe(document.documentElement,{childList:true,subtree:true});

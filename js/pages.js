@@ -12,7 +12,7 @@ const PASTELS = ['var(--p1)','var(--p2)','var(--p3)','var(--p4)'];
 function caseCard(c){
   return `<a class="case" href="#/work/${c.slug}">
     <div class="case-bar"><span><i></i>${esc(c.name)}</span><span>${esc(c.date)}</span></div>
-    <div class="case-img"><img src="${c.img}" alt="${esc(c.title)}" loading="lazy"></div>
+    <div class="case-img"><img src="${c.img}" alt="${esc(c.title)}" loading="lazy" decoding="async"></div>
     <div class="case-body"><h3>${esc(c.title)}</h3><div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>
   </a>`;
 }
@@ -22,7 +22,7 @@ function partnersBlock(){
       <h2 class="giant" id="partners-h"><span>Trusted</span><span>by</span></h2>
       <p class="muted">${esc(DATA.partnersText)}</p>
     </div>
-    <div class="logos">${DATA.partners.map((src,i)=>`<img src="${src}" alt="${esc(DATA.partnerNames[i]||'Client logo')}" loading="lazy">`).join('')}</div>
+    <div class="logos">${DATA.partners.map((src,i)=>`<img src="${src}" alt="${esc(DATA.partnerNames[i]||'Client logo')}" loading="lazy" decoding="async">`).join('')}</div>
   </section>`;
 }
 function faqList(items, idp){
@@ -35,7 +35,7 @@ function faqList(items, idp){
 function ctaBlock(title=DATA.cta.title, text=DATA.cta.text, theme='dark'){
   return `<section class="section wrap ${theme==='dark'?'dark':''}" ${theme==='dark'?'data-theme="dark"':''}>
     <div class="cta">
-      <img src="${DATA.cta.img}" alt="" loading="lazy">
+      <img src="${DATA.cta.img}" alt="" loading="lazy" decoding="async">
       <h2 class="h2">${esc(title)}</h2>
       <p>${esc(text)}</p>
       ${pill('#/contact','Start a project',true)}
@@ -88,7 +88,7 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
           <p>${esc(s.short)}</p>
           ${pill('#/services','Find out more')}
         </div>
-        <div class="svc-media"><img src="${s.img}" alt="${esc(s.name)}" loading="lazy"></div>
+        <div class="svc-media"><img src="${s.img}" alt="${esc(s.name)}" loading="lazy" decoding="async"></div>
         <div class="veil"></div>
       </article>`).join('')}
     </div>
@@ -129,7 +129,7 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
         ${DATA.cases.map((c,i)=>`
         <article class="quote-card" style="background:${PASTELS[i%4]}" data-i="${i}">
           <blockquote>“${esc(c.testimonial[0])}”</blockquote>
-          <a class="qc-logo" href="#/work/${c.slug}" aria-label="${esc(c.name)} project">${DATA.caseLogos&&DATA.caseLogos[c.slug]?`<img src="${DATA.caseLogos[c.slug]}" alt="${esc(c.client)} logo" loading="lazy">`:`<span class="qc-word">${esc(c.client)}</span>`}</a>
+          <a class="qc-logo" href="#/work/${c.slug}" aria-label="${esc(c.name)} project">${DATA.caseLogos&&DATA.caseLogos[c.slug]?`<img src="${DATA.caseLogos[c.slug]}" alt="${esc(c.client)} logo" loading="lazy" decoding="async">`:`<span class="qc-word">${esc(c.client)}</span>`}</a>
           <footer>
             <div><p><span class="client">${esc(c.testimonial[1])}</span><br>${esc(c.testimonial[2])}</p>${pill('#/work/'+c.slug,'View project')}</div>
             <button class="round" data-next aria-label="Next testimonial">${ARROW}</button>
@@ -166,7 +166,7 @@ PAGES.services = () => ({ title:`Services | Opus Communications`, html:`
     <h1 class="page-title">Our services.</h1>
     <div class="row"><p class="lead">360-degree creative services — ${esc(DATA.heroText.charAt(0).toLowerCase()+DATA.heroText.slice(1))}</p>${pill('#/contact','Start a project',true)}</div>
   </section>
-  <section class="wrap"><div class="wide-img" style="margin:0 0 clamp(16px,2vw,28px)"><img src="${A('photos/services-hero.webp')}" alt="Opus Communications creative services" loading="lazy"></div></section>
+  <section class="wrap"><div class="wide-img" style="margin:0 0 clamp(16px,2vw,28px)"><img src="${A('photos/services-hero.webp')}" alt="Opus Communications creative services" loading="lazy" decoding="async"></div></section>
   <section class="wrap" style="padding-bottom:clamp(88px,11vw,170px)">
     <div class="svc-rows">
       ${DATA.services.map(s=>`
@@ -177,7 +177,7 @@ PAGES.services = () => ({ title:`Services | Opus Communications`, html:`
           <div><h3>What's included</h3><ul class="check">${s.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
           <div>${pill('#/contact','Start a project')}</div>
         </div>
-        <div class="svc-media"><img src="${s.img}" alt="${esc(s.name)}" loading="lazy"></div>
+        <div class="svc-media"><img src="${s.img}" alt="${esc(s.name)}" loading="lazy" decoding="async"></div>
       </article>`).join('')}
     </div>
   </section>
@@ -200,7 +200,7 @@ PAGES.about = () => ({ title:`About Us | Opus Communications`, html:`
       <p class="lead">${esc(DATA.about.lead)}</p>
       <div class="body"><p>${esc(DATA.about.history)}</p><p>${esc(DATA.about.closing)}</p></div>
     </div>
-    <div class="wide-img"><img src="${A('photos/about-meeting-room.webp')}" alt="Opus team workshop" loading="lazy"></div>
+    <div class="wide-img"><img src="${A('photos/about-meeting-room.webp')}" alt="Opus team workshop" loading="lazy" decoding="async"></div>
   </section>
   <section class="wrap" aria-label="Opus in numbers">${statCards(DATA.about.stats)}</section>
   <section class="section wrap" aria-label="Mission and vision">
@@ -220,7 +220,7 @@ PAGES.work = () => ({ title:`Case Studies & Portfolio | Opus Communications`, ht
   <section class="page-hero">
     <h1 class="page-title">Our success stories.</h1>
     <p class="lead">Discover selected brand, exhibition, production, and communication projects from Opus.</p>
-    <div class="wide-img"><img src="${A('photos/case-studies-hero.webp')}" alt="Opus team at work" loading="lazy"></div>
+    <div class="wide-img"><img src="${A('photos/case-studies-hero.webp')}" alt="Opus team at work" loading="lazy" decoding="async"></div>
   </section>
   <section class="section wrap dark" data-theme="dark" aria-label="Case studies">
     <div class="work-grid">${DATA.cases.map(caseCard).join('')}</div>
@@ -245,7 +245,7 @@ PAGES.case = (slug) => {
       <div><dt>Date</dt><dd>${esc(c.date)}</dd></div>
     </dl>
   </section>
-  <section class="wrap"><div class="cs-img"><img src="${c.img}" alt="${esc(c.title)}"></div></section>
+  <section class="wrap"><div class="cs-img"><img src="${c.img}" alt="${esc(c.title)}" loading="lazy" decoding="async"></div></section>
   <section class="section wrap">
     <figure><blockquote class="pull">“${esc(c.quote[0])}”</blockquote><figcaption class="pull-by"><b>${esc(c.quote[1])}</b>${esc(c.quote[2])}</figcaption></figure>
   </section>
@@ -285,7 +285,7 @@ PAGES.gallery = () => ({ title:`Gallery | Opus Communications`, html:`
   <section class="wrap" style="padding-bottom:clamp(88px,11vw,170px)" id="galGroups">
     ${GAL_CATS.map((c,i)=>`
     <div class="gal-group" data-g="${c.id}"${i?' hidden':''}>
-      <div class="gal-grid">${c.items.map((it,k)=>{const o=typeof it==='string'?{src:it}:it; return o.video?`<div class="gal-item gal-photo"><video src="${o.src}" poster="${o.poster}" muted loop playsinline autoplay preload="none" aria-label="${esc(c.name)} video ${k+1}"></video></div>`:`<button class="gal-item${o.photo?' gal-photo':''}" data-src="${o.src}" data-cap="${esc(c.name)} · ${k+1} of ${c.items.length}" aria-label="Open ${esc(c.name)} image ${k+1}"><img src="${o.src}" alt="${esc(c.name)} ${k+1}" loading="lazy"></button>`}).join('')}</div>
+      <div class="gal-grid">${c.items.map((it,k)=>{const o=typeof it==='string'?{src:it}:it; return o.video?`<div class="gal-item gal-photo"><video src="${o.src}" poster="${o.poster}" muted loop playsinline autoplay preload="none" aria-label="${esc(c.name)} video ${k+1}"></video></div>`:`<button class="gal-item${o.photo?' gal-photo':''}" data-src="${o.src}" data-cap="${esc(c.name)} · ${k+1} of ${c.items.length}" aria-label="Open ${esc(c.name)} image ${k+1}"><img src="${o.src}" alt="${esc(c.name)} ${k+1}" loading="lazy" decoding="async"></button>`}).join('')}</div>
     </div>`).join('')}
   </section>
 `});

@@ -110,3 +110,16 @@
 /* service cards stack on top of each other, so they must stay solid */
 .svc-card{background:var(--paper)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .svc-card::after{display:none!important}
+
+/* ---------- performance ---------- */
+/* moving logo tiles: no live blur (60 moving blurs = jank); keep the glass look with gloss + rim */
+.lm-track li{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.62)!important}
+.lm-track{will-change:transform}
+/* phones/tablets: lighter blur, fewer layers */
+@media (pointer:coarse),(max-width:900px){
+  :root{--lg-blur:blur(4px) saturate(1.7)}
+  .faq-item,.stat{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.4)!important}
+  .btn3d::after,.pill::after,.tag::after,.round::after,.lm-track li::after{transition:none}
+}
+/* skip rendering far-off sections until they're near */
+.site-footer,.cta,.logos-section{content-visibility:auto;contain-intrinsic-size:auto 800px}
