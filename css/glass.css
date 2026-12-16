@@ -100,3 +100,13 @@
 @supports (backdrop-filter:url(#lg-refract)) and (not (-webkit-touch-callout:none)){
   .svc-card,.gp-card,.lm-track li{backdrop-filter:url(#lg-refract) blur(3px) saturate(2) brightness(1.06)!important}
 }
+
+/* ---------- fixes: keep original positioning; testimonial cards back to solid ---------- */
+.svc-card{position:sticky!important}
+.quote-card{position:absolute!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important}
+.quote-card::before,.quote-card::after,.quote-card .pill::after,.quote-card .round::after{display:none!important}
+.quote-card .pill,.quote-card .round{background:transparent!important;border-color:currentColor!important;color:#000!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.quote-card .pill:hover,.quote-card .round:hover{background:#000!important;color:#fff!important}
+/* service cards stack on top of each other, so they must stay solid */
+.svc-card{background:var(--paper)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.svc-card::after{display:none!important}
