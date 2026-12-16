@@ -3,7 +3,7 @@
   var P = 'assets/portfolio/';
   var DECKS = [
     ['deck/brand-01','deck/brand-02','deck/brand-03','deck/brand-04','deck/brand-05','deck/brand-06','deck/brand-07','deck/brand-08'],
-    ['graphic/graphic-02','graphic/graphic-05','graphic/graphic-14','graphic/graphic-16','graphic/graphic-22','graphic/graphic-56','graphic/graphic-61','graphic/graphic-77'],
+    ['deck/ad-01','deck/ad-02','deck/ad-03','deck/ad-04','deck/ad-05','deck/ad-06'],
     ['deck/3d-01','deck/3d-02','deck/3d-03','deck/3d-04','deck/3d-05','deck/3d-06','deck/3d-07','deck/3d-08'],
     ['deck/events-01','deck/events-02','deck/events-03','deck/events-04','deck/events-05','deck/events-06','deck/events-07','deck/events-08','deck/events-09'],
     // website screenshots, captured live by WordPress's mshots service
