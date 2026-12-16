@@ -1,0 +1,43 @@
+/* 3D house showcase, styled for the Opus dark work section */
+.h3d{display:flex;flex-direction:column;gap:clamp(56px,8vw,110px);margin:clamp(24px,4vw,56px) 0 clamp(56px,8vw,110px)}
+.h3d-block{display:flex;flex-direction:column;gap:18px}
+.h3d-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px}
+.h3d-head h3{font-size:clamp(1.9rem,4.4vw,3.6rem);line-height:1;letter-spacing:-.03em;font-weight:500;margin:0;color:#fff}
+.h3d-head p{max-width:34em;color:rgba(255,255,255,.62);font-size:1.05rem;line-height:1.5;margin:0}
+.h3d-eyebrow{color:rgba(255,255,255,.55);font-size:.9rem;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.h3d-eyebrow::before{content:"";width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#4a5bff,#e0457b)}
+.h3d-stage{position:relative;width:100%;aspect-ratio:1/1;border-radius:clamp(18px,2.2vw,32px);overflow:hidden;background:#111;border:1px solid rgba(255,255,255,.12)}
+@media(min-width:640px){.h3d-stage{aspect-ratio:4/3}}
+@media(min-width:900px){.h3d-stage{aspect-ratio:16/9}}
+.h3d-sky{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.h3d-sky.on{opacity:1}
+.h3d-sky.day{background:linear-gradient(180deg,#86aee6 0%,#c4d9f3 52%,#eceae8 100%)}
+.h3d-sky.golden{background:linear-gradient(180deg,#5677bd 0%,#a99ac2 38%,#f0a989 66%,#ffcf8a 100%)}
+.h3d-sky.night{background:linear-gradient(180deg,#05060f 0%,#141634 55%,#1d1f3d 100%)}
+.h3d-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.h3d-stage canvas:active{cursor:grabbing}
+.h3d-hud{position:absolute;left:14px;right:14px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.h3d-hud span{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:.45em .95em;font-size:.8rem;white-space:nowrap}
+.h3d-hud.top{top:14px}.h3d-hud.bot{bottom:14px}
+.h3d-tools{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}
+.h3d-g{display:flex;flex-direction:column;gap:8px}
+.h3d-g > span{font-size:.78rem;color:rgba(255,255,255,.5)}
+.h3d-seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.h3d-seg button{font:inherit;font-size:.92rem;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.6em 1.1em;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s}
+.h3d-seg button:hover{transform:translateY(-2px) scale(1.05)}
+.h3d-seg button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+.h3d-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.h3d-cmp{position:relative;width:100%;aspect-ratio:1448/1086;overflow:hidden;border-radius:clamp(18px,2.2vw,32px);border:1px solid rgba(255,255,255,.12);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:ew-resize;--pos:50%}
+.h3d-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.h3d-cmp .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.h3d-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff}
+.h3d-handle{position:absolute;top:50%;left:50%;width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:0;color:#000;display:grid;place-items:center;cursor:ew-resize;box-shadow:0 8px 24px rgba(0,0,0,.4);padding:0}
+.h3d-handle svg{width:22px;height:22px}
+.h3d-tag{position:absolute;top:14px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:.45em .95em;font-size:.8rem;pointer-events:none;transition:opacity .2s}
+.h3d-tag.l{left:14px}.h3d-tag.r{right:14px}
+.h3d-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.h3d-jump{background:none;border:0;color:#fff;font:inherit;font-size:.95rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0}
+.h3d-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 28px;margin:0}
+.h3d-facts div{padding:14px 0;border-top:1px solid rgba(255,255,255,.14)}
+.h3d-facts dt{font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:4px}
+.h3d-facts dd{margin:0;color:rgba(255,255,255,.8)}

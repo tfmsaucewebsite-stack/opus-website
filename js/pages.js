@@ -108,6 +108,7 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
       <h2 class="giant" id="work-h"><span>Our</span><span>work</span></h2>
       <div><p class="h2">Creative work across brands.</p><p class="muted">Discover selected brand, exhibition, production, and communication projects from Opus.</p></div>
     </div>
+    <div id="house3d"></div>
     <div class="work-grid">${DATA.cases.slice(0,5).map(caseCard).join('')}</div>
     <div class="work-more">${pill('#/work','View all case studies')}</div>
   </section>
