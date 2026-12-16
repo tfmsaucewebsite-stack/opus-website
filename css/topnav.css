@@ -80,7 +80,8 @@
   :root{--hdr:132px}
   .hdr{flex-wrap:wrap;align-content:center;row-gap:12px;column-gap:16px}
   .hdr .hdr-note{display:none}
-  .hdr .menu-btn{display:inline-flex}
+  .hdr .menu-btn{display:none}
+  .hdr-actions .pill{display:inline-flex!important;height:44px;padding:0 18px;font-size:.92rem}
   .hdr-actions{margin-left:auto;order:2}
   .topnav{display:flex;order:3;flex:0 0 100%;margin:0 calc(var(--pad) * -1);padding:6px var(--pad) 10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .topnav::-webkit-scrollbar{display:none}
