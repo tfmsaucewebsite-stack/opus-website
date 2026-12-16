@@ -38,3 +38,19 @@ DATA.services = [
 ];
 /* Stats: third box now counts projects */
 DATA.stats = DATA.stats.map(function(s){ return s[0] === '7' ? ['500+', 'Projects delivered for brands across Bangladesh.'] : s; });
+
+/* testimonial brand logos (by case slug) */
+DATA.caseLogos = {
+  'phenix-poultry-one-egg-a-day-ovc': 'assets/clients/phenix.webp',
+  'omera-lpg-ovc-production': 'assets/clients/client-20.webp',
+  'bridge-chemie-stall-fabrication-2024': 'assets/clients/client-10.webp',
+  'bridge-chemie-exhibition-stall': 'assets/clients/client-10.webp',
+  'nli-securities-brand-launch': 'assets/clients/client-19.webp'
+};
+/* contact details */
+DATA.phones = ['+880 1711 387708', '+880 1753 366771'];
+DATA.email = 'info@opusbd.com';
+DATA.email2 = 'opusbd1@gmail.com';
+DATA.address = 'R-4, H-145 (4th floor), Mohakhali DOHS, Dhaka-1212';
+DATA.mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('House 145, Road 4, Mohakhali DOHS, Dhaka 1212');
+DATA.socials = (DATA.socials||[]).filter(function(s){ return s[1] && s[1] !== '#'; });

@@ -60,7 +60,7 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
       <ul class="hero-facts">
         <li><b>Since 2012</b>Founded 1 July 2012</li>
         <li><b>360°</b>Creative services</li>
-        <li><b>Dhaka</b>Khilgaon, Road 2</li>
+        <li><b>Dhaka</b>Mohakhali DOHS</li>
       </ul>
       <h1 class="sr-only">${esc(DATA.tagline)}</h1>
     </div>
@@ -129,6 +129,7 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
         ${DATA.cases.map((c,i)=>`
         <article class="quote-card" style="background:${PASTELS[i%4]}" data-i="${i}">
           <blockquote>“${esc(c.testimonial[0])}”</blockquote>
+          <a class="qc-logo" href="#/work/${c.slug}" aria-label="${esc(c.name)} project">${DATA.caseLogos&&DATA.caseLogos[c.slug]?`<img src="${DATA.caseLogos[c.slug]}" alt="${esc(c.client)} logo" loading="lazy">`:`<span class="qc-word">${esc(c.client)}</span>`}</a>
           <footer>
             <div><p><span class="client">${esc(c.testimonial[1])}</span><br>${esc(c.testimonial[2])}</p>${pill('#/work/'+c.slug,'View project')}</div>
             <button class="round" data-next aria-label="Next testimonial">${ARROW}</button>
@@ -311,7 +312,7 @@ PAGES.contact = () => ({ title:`Contact Us | Opus Communications`, html:`
         <p class="lead measure" style="margin-bottom:48px">${esc(DATA.contact.text)}</p>
         <dl class="contact-info">
           <div><dt>Phone</dt><dd>${DATA.phones.map(p=>`<a href="${tel(p)}">${esc(p)}</a>`).join('<br>')}</dd></div>
-          <div><dt>Email</dt><dd><a href="mailto:${DATA.email}">${esc(DATA.email)}</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:${DATA.email}">${esc(DATA.email)}</a>${DATA.email2?`<br><a href="mailto:${DATA.email2}">${esc(DATA.email2)}</a>`:''}</dd></div>
           <div><dt>Office</dt><dd><a href="${DATA.mapUrl}" target="_blank" rel="noopener">${esc(DATA.address)}</a></dd></div>
         </dl>
       </div>

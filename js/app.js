@@ -11,8 +11,8 @@ function renderChrome(){
     <div class="ft-grid">
       <div><p class="ft-about">${esc(DATA.footerAbout)}</p></div>
       <nav aria-label="Footer"><h2>Menu</h2><ul>${[[`#/`,`Home`],...NAV].map(([h,l])=>`<li><a href="${h}">${l}</a></li>`).join('')}</ul></nav>
-      <div><h2>Socials</h2><ul>${DATA.socials.map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>
-      <div><h2>Contact</h2><ul>${DATA.phones.map(p=>`<li><a href="${tel(p)}">${esc(p)}</a></li>`).join('')}<li><a href="mailto:${DATA.email}">${esc(DATA.email)}</a></li><li><a href="${DATA.mapUrl}" target="_blank" rel="noopener">596/C Khilgaon, Road 2,<br>Dhaka 1219</a></li></ul></div>
+      ${DATA.socials.length?`<div><h2>Socials</h2><ul>${DATA.socials.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul></div>`:''}
+      <div><h2>Contact</h2><ul>${DATA.phones.map(p=>`<li><a href="${tel(p)}">${esc(p)}</a></li>`).join('')}<li><a href="mailto:${DATA.email}">${esc(DATA.email)}</a></li>${DATA.email2?`<li><a href="mailto:${DATA.email2}">${esc(DATA.email2)}</a></li>`:''}<li><a href="${DATA.mapUrl}" target="_blank" rel="noopener">${esc(DATA.address)}</a></li></ul></div>
     </div>
     <div class="ft-sectors"><span>Sectors we work with:</span>${DATA.sectors.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
     <div class="ft-bottom"><p>© ${new Date().getFullYear()} Opus Communications</p><p>${esc(DATA.web)}</p></div>`;

@@ -471,3 +471,8 @@ img.img-missing{opacity:0}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .hero-line>span{transform:none}
 }
+.quote-card .qc-logo{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:12px 0}
+.quote-card .qc-logo img{max-width:min(70%,280px);max-height:min(100%,180px);object-fit:contain;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.quote-card .qc-logo:hover img{transform:scale(1.06)}
+.quote-card .qc-word{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.03em;text-align:center;line-height:1.05;max-width:12ch}
+.quote-card .qc-logo{text-decoration:none;color:inherit}
