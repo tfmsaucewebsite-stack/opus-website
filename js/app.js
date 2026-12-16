@@ -176,6 +176,7 @@ function route(){
   bindFaqs(); bindApproach(); bindTestimonials(); bindGallery(); bindContact();
   stackCards = $$('#stack .svc-card');
   const hero = $('#hero'); if(hero) requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('in')));
+  if(parts[0]==='gallery' && parts[1]){ const t=document.querySelector('#main .tab[data-f="'+parts[1]+'"]'); if(t) t.click(); }
   updateChrome(); updateStack();
   firstLoad = false;
 }

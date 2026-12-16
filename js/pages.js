@@ -84,7 +84,7 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
       <article class="svc-card" style="top:calc(var(--hdr) + 8px + ${i*14}px)">
         <div class="copy">
           <h3>${esc(s.name)}</h3>
-          <div class="tags">${s.items.map(t=>`<a class="tag tag-btn" href="#/services">${esc(t)}</a>`).join('')}</div>
+          <div class="tags">${s.items.map(t=>{const u=(DATA.tagLinks&&DATA.tagLinks[t])||'#/services';const ext=/^https?:/.test(u);return `<a class="tag tag-btn" href="${u}"${ext?' target="_blank" rel="noopener"':''}>${esc(t)}${ext?' ↗':''}</a>`;}).join('')}</div>
           <p>${esc(s.short)}</p>
           ${pill('#/services','Find out more')}
         </div>

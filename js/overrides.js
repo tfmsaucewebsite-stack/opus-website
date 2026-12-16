@@ -54,3 +54,12 @@ DATA.email2 = 'opusbd1@gmail.com';
 DATA.address = 'R-4, H-145 (4th floor), Mohakhali DOHS, Dhaka-1212';
 DATA.mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('House 145, Road 4, Mohakhali DOHS, Dhaka 1212');
 DATA.socials = (DATA.socials||[]).filter(function(s){ return s[1] && s[1] !== '#'; });
+
+/* where each service tag goes */
+DATA.tagLinks = {
+  'Brand strategy':'#/work/nli-securities-brand-launch','Logos':'#/gallery/graphic','Packaging':'#/gallery/packaging','Brochures':'#/gallery/graphic','Signage':'#/gallery/production','Corporate gifts':'#/gallery/production',
+  'TV commercials (TVCs)':'#/work/phenix-poultry-one-egg-a-day-ovc','Online video ads (OVCs)':'#/work/omera-lpg-ovc-production','Motion graphics':'#/gallery/motion','Social media content':'#/gallery/graphic','Digital campaigns':'#/work/government-info-video-series',
+  'Product renders':'#/gallery/3d','Interior visualization':'#/gallery/3d','Building exteriors':'#/gallery/3d',
+  'Event planning':'#/gallery/events','Stage design':'#/gallery/events','Stand design & fabrication':'#/work/bridge-chemie-stall-fabrication-2024','Venue branding':'#/gallery/events','On-site setup':'#/work/bridge-chemie-exhibition-stall',
+  'Business websites':'https://www.thegreensbd.com/','Landing pages':'https://kinetik-next.vercel.app/','Mobile & desktop apps':'https://coffee-nine-brown.vercel.app/','Dashboards':'#/contact','Technical support':'#/contact'
+};
