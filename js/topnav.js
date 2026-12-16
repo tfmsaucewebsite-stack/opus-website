@@ -31,3 +31,5 @@
   addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
   hdr.addEventListener('focusin', function(){ hdr.classList.remove('hdr-hidden'); });
 })();
+/* glass strip behind the header once the page scrolls */
+(function(){var h=document.getElementById('hdr');if(!h)return;var f=function(){h.classList.toggle('lg-on',scrollY>40);};addEventListener('scroll',f,{passive:true});f();})();
