@@ -1,6 +1,6 @@
 /* ---------- footer + menu (rendered once) ---------- */
 function renderChrome(){
-  $('#menuNav').innerHTML = NAV.map(([h,l])=>`<a href="${h}">${l}</a>`).join('');
+  $('#menuNav').innerHTML = [...NAV,[`#/contact`,`Contact`]].map(([h,l])=>`<a href="${h}">${l}</a>`).join('');
   $('#footer').innerHTML = `
     <div class="ft-top">
       <img src="${A('logo-white.png')}" alt="Opus Communications" width="190" height="56">
@@ -10,7 +10,7 @@ function renderChrome(){
     </div>
     <div class="ft-grid">
       <div><p class="ft-about">${esc(DATA.footerAbout)}</p></div>
-      <nav aria-label="Footer"><h2>Menu</h2><ul>${[[`#/`,`Home`],...NAV].map(([h,l])=>`<li><a href="${h}">${l}</a></li>`).join('')}</ul></nav>
+      <nav aria-label="Footer"><h2>Menu</h2><ul>${[[`#/`,`Home`],...NAV,[`#/contact`,`Contact`]].map(([h,l])=>`<li><a href="${h}">${l}</a></li>`).join('')}</ul></nav>
       ${DATA.socials.length?`<div><h2>Socials</h2><ul>${DATA.socials.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul></div>`:''}
       <div><h2>Contact</h2><ul>${DATA.phones.map(p=>`<li><a href="${tel(p)}">${esc(p)}</a></li>`).join('')}<li><a href="mailto:${DATA.email}">${esc(DATA.email)}</a></li>${DATA.email2?`<li><a href="mailto:${DATA.email2}">${esc(DATA.email2)}</a></li>`:''}<li><a href="${DATA.mapUrl}" target="_blank" rel="noopener">${esc(DATA.address)}</a></li></ul></div>
     </div>
