@@ -180,7 +180,19 @@ function route(){
   updateChrome(); updateStack();
   firstLoad = false;
 }
-addEventListener('hashchange', route);
+/* smooth page change: fade/lift out, swap, fade/lift in */
+let pgBusy = null;
+addEventListener('hashchange', () => {
+  const main = $('#main');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ route(); return; }
+  clearTimeout(pgBusy);
+  main.classList.remove('pg-in'); main.classList.add('pg-out');
+  pgBusy = setTimeout(() => {
+    route();
+    main.classList.remove('pg-out'); void main.offsetWidth; main.classList.add('pg-in');
+    setTimeout(() => main.classList.remove('pg-in'), 900);
+  }, 260);
+});
 renderChrome();
 route();
 
