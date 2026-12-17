@@ -123,3 +123,11 @@
 }
 /* skip rendering far-off sections until they're near */
 .site-footer,.cta,.logos-section{content-visibility:auto;contain-intrinsic-size:auto 800px}
+
+/* ---------- glass opacity: 20% everywhere ---------- */
+:root{--lg-fill:rgba(255,255,255,.2);--lg-fill-strong:rgba(255,255,255,.2)}
+.btn3d,.pill:not(.pill-solid),.tag,.round,.gp-card,.lm-track li,.faq-item,.stat,.hdr::before,
+.dark .pill:not(.pill-solid),.dark .tag,.dark .round,.h3d-seg button,.h3d-hud span,.h3d-tag{background:rgba(255,255,255,.2)!important}
+.tag:hover,.pill:not(.pill-solid):hover{background:rgba(255,255,255,.2)!important}
+.hdr::before{background:rgba(255,255,255,.2)!important}
+.quote-card .pill,.quote-card .round{background:transparent!important}
