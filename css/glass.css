@@ -140,3 +140,33 @@
 .cta .pill .kb-bd{background:#fff!important;border-color:#fff!important}
 .cta .pill{background:transparent!important}
 .cta .pill:hover .kb-bd{background:#fff!important}
+
+/* ---------- glass v3: cleaner, more refined ---------- */
+:root{
+  --lg-blur:blur(14px) saturate(1.9) brightness(1.05);
+  --lg-inner:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(10,20,60,.08),
+             inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(255,255,255,.2),
+             inset 0 12px 18px -12px rgba(255,255,255,.65),inset 0 -10px 16px -12px rgba(110,140,255,.22);
+  --lg-shadow:0 1px 1px rgba(10,14,40,.06),0 8px 24px -6px rgba(10,14,40,.16);
+}
+.btn3d,.pill:not(.pill-solid),.tag,.round,.gp-card,.lm-track li,.faq-item,.stat,.h3d-seg button{
+  border:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:var(--lg-shadow),var(--lg-inner)!important;
+  transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s ease,background-color .3s ease!important}
+.btn3d{box-shadow:0 4px 0 rgba(0,0,0,.5),var(--lg-shadow),var(--lg-inner)!important}
+.tag:hover,.pill:not(.pill-solid):hover,.round:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 14px 30px -8px rgba(10,14,40,.25),var(--lg-inner)!important}
+/* refined gloss: one soft highlight from the top-left, faint caustic at the bottom */
+.btn3d::after,.pill:not(.pill-solid)::after,.tag::after,.round::after,.gp-card::after,.lm-track li::after{
+  background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 45%,rgba(255,255,255,0) 55%),
+             radial-gradient(70% 40% at 50% 110%,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)!important;
+  mix-blend-mode:soft-light;opacity:.9}
+.dark .pill:not(.pill-solid),.dark .tag,.dark .round,.h3d-seg button{border-color:rgba(255,255,255,.22)!important;
+  box-shadow:0 8px 24px -6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.3)!important}
+.hdr::before{border:1px solid rgba(255,255,255,.55);box-shadow:var(--lg-shadow),var(--lg-inner)}
+
+/* ---------- touch: comfortable tap targets ---------- */
+@media (pointer:coarse){
+  .tag,.tag-btn{min-height:38px;display:inline-flex;align-items:center}
+  .contact-list a,.cs-back,#main dd a{display:inline-block;padding:8px 0}
+  a.back,.back-link{padding:10px 0;display:inline-block}
+}
