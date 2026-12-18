@@ -506,3 +506,13 @@ img.img-missing{opacity:0}
 .lb-img [hidden],.lightbox [hidden]{display:none!important}
 .lb-img{overflow:hidden}
 .lb-img img{height:100%}
+
+/* ---------- viewer: canvas follows the real size of each photo / video ---------- */
+.lightbox{width:auto!important;max-width:96vw!important;max-height:100vh;margin:auto;overflow:visible}
+.lb-inner{justify-items:center;width:max-content;max-width:96vw}
+.lb-img{background:transparent!important;padding:0!important;height:auto!important;display:block!important;overflow:visible!important;border-radius:0}
+.lb-img img,.lb-img video{display:block;width:auto!important;height:auto!important;
+  max-width:min(94vw,1600px)!important;max-height:calc(100dvh - 150px)!important;
+  object-fit:contain;border-radius:clamp(12px,1.6vw,22px);background:transparent!important;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb-img video{background:#000!important;min-width:min(320px,90vw)}
+.lb-bar{width:100%;min-width:min(520px,92vw)}
