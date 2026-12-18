@@ -4,7 +4,7 @@ function renderChrome(){
   $('#footer').innerHTML = `
     <div class="ft-top">
       <img src="${A('logo-white.png')}" alt="Opus Communications" width="190" height="56">
-      <div class="ft-mail"><a href="mailto:${DATA.email}">${esc(DATA.email)}</a>
+      <div class="ft-mail"><a href="mailto:opusbd1@gmail.com">opusbd1@gmail.com</a>
         <button class="round copy-btn" id="copyMail" aria-label="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span class="done">Copied</span></button>
       </div>
     </div>
@@ -18,7 +18,7 @@ function renderChrome(){
     <div class="ft-bottom"><p>© ${new Date().getFullYear()} Opus Communications</p><p>${esc(DATA.web)}</p></div>`;
   $('#copyMail').addEventListener('click', async e => {
     const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(DATA.email); } catch(_) {}
+    try { await navigator.clipboard.writeText("opusbd1@gmail.com"); } catch(_) {}
     b.classList.add('copied'); setTimeout(()=>b.classList.remove('copied'), 1600);
   });
 }
