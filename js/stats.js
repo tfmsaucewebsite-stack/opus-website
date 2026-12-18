@@ -37,9 +37,9 @@
     var lines=h.querySelectorAll('.hero-line'); if(!lines.length) return;
     var avail=h.clientWidth; if(!avail) return;
     h.style.fontSize='100px';
-    var need=0;
-    lines.forEach(function(l){ var s=l.firstElementChild; var pad=parseFloat(getComputedStyle(l).paddingLeft)||0; need=Math.max(need,(s.scrollWidth||s.getBoundingClientRect().width)+pad); });
-    var fs=Math.max(40,Math.min(100*avail/need*0.985, innerHeight*0.33));
+    var fs=1e9;
+    lines.forEach(function(l){ var s=l.firstElementChild; var pad=parseFloat(getComputedStyle(l).paddingLeft)||0; var w=s.getBoundingClientRect().width; if(w>0) fs=Math.min(fs,100*(avail-pad)/w*0.985); });
+    fs=Math.max(40,Math.min(fs, innerHeight*0.3));
     h.style.fontSize=fs.toFixed(1)+'px';
   }
   var t; function q(){ clearTimeout(t); t=setTimeout(fit,60); }
