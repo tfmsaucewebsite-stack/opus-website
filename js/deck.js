@@ -6,17 +6,8 @@
     ['deck/ad-01','deck/ad-02','deck/ad-03','deck/ad-04','deck/ad-05','deck/ad-06'],
     ['deck/3d-01','deck/3d-02','deck/3d-03','deck/3d-04','deck/3d-05','deck/3d-06','deck/3d-07','deck/3d-08'],
     ['deck/events-01','deck/events-02','deck/events-03','deck/events-04','deck/events-05','deck/events-06','deck/events-07','deck/events-08','deck/events-09'],
-    // website screenshots, captured live by WordPress's mshots service
-    [
-      'https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://www.tfmsauce.com/')+'?w=900&h=900',
-      'https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://www.thegreensbd.com/')+'?w=900&h=900',
-      'https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://lusion.co/')+'?w=900&h=900',
-      'https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://www.rno1.com/')+'?w=900&h=900',
-      'https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://www.atlassian.com/')+'?w=900&h=900',
-      'https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://coffee-nine-brown.vercel.app/')+'?w=900&h=900',
-      'https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://kinetik-next.vercel.app/')+'?w=900&h=900',
-      'https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://zentry.com/')+'?w=900&h=900'
-    ]
+    // websites, apps & software: video loop
+    'assets/portfolio/motion/website-loop.mp4?v=1'
   ];
   // resting spots: [x%, y%, rotate deg, scale]; spot 0 is the front card
   var SLOTS = [[-6,10,-2,1],[-40,-26,-3,.9],[30,-36,2,.88],[44,2,3,.86],[-46,22,-4,.84],[6,-50,-1,.8],[-12,44,2,.82],[38,42,-2,.8]];

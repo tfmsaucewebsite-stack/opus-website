@@ -11,3 +11,5 @@
 .deck-bg{position:absolute;inset:-12%;z-index:0;background-size:cover;background-position:center;filter:blur(38px) saturate(1.15) brightness(.95);transform:scale(1.15);transition:background-image .9s ease}
 .svc-media.deck{background:#d9d4cc}
 .deck-card{box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.svc-media.deck:has(.deck-video){background:#000!important}
+.deck-video{object-fit:cover}
