@@ -529,3 +529,4 @@ img.img-missing{opacity:0}
 .lightbox #lbClose{position:fixed;top:max(16px,env(safe-area-inset-top));right:16px}
 @media (max-width:520px){.lightbox .lb-bar p{font-size:.82rem}.lightbox .lb-bar{gap:10px;padding-left:14px}}
 .lightbox .lb-bar{left:0;right:0;margin-inline:auto;width:max-content;max-width:calc(100vw - 24px);transform:none}
+.lightbox .lb-inner{padding:84px 16px 96px}
