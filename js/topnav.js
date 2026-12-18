@@ -25,7 +25,7 @@
     var y = window.scrollY, d = y - last;
     if(document.documentElement.classList.contains('menu-open') || hdr.classList.contains('menu-open') || y < 80) hdr.classList.remove('hdr-hidden');
     else if(d > 6) hdr.classList.add('hdr-hidden');
-    else if(d < -6) hdr.classList.remove('hdr-hidden');
+    else if(d < -6 && !(innerWidth >= 700 && innerWidth < 1100)) hdr.classList.remove('hdr-hidden'); // tablets: stay hidden until back at the top
     if(Math.abs(d) > 6 || y < 80) last = y;
   }
   addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});

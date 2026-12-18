@@ -113,3 +113,13 @@
 .hdr.hdr-hidden{animation:none}
 .hdr::before{transition:opacity .5s ease}
 @media (prefers-reduced-motion:reduce){#main,.hdr,.hdr .topnav .btn3d{transition:none!important;animation:none!important}}
+
+/* desktop: silky header slide both ways, synced with the glass strip */
+@media (min-width:1100px){
+  .hdr{transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .6s cubic-bezier(.22,1,.36,1)!important}
+  .hdr.hdr-hidden{transform:translateY(-120%);opacity:0;transition:transform .7s cubic-bezier(.65,0,.35,1),opacity .45s ease .12s!important}
+  .hdr .topnav .btn3d,.hdr .hdr-actions,.hdr .brand,.hdr .hdr-note{transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .6s ease}
+  .hdr.hdr-hidden .brand,.hdr.hdr-hidden .hdr-note,.hdr.hdr-hidden .hdr-actions{transform:translateY(-10px);opacity:0}
+  .hdr.hdr-hidden .topnav .btn3d{transform:translateY(-14px) scale(.96);opacity:0}
+  .hdr::before{transition:opacity .6s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+}
