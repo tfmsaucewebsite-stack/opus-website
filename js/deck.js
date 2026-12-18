@@ -7,7 +7,7 @@
     ['deck/3d-01','deck/3d-02','deck/3d-03','deck/3d-04','deck/3d-05','deck/3d-06','deck/3d-07','deck/3d-08'],
     ['deck/events-01','deck/events-02','deck/events-03','deck/events-04','deck/events-05','deck/events-06','deck/events-07','deck/events-08','deck/events-09'],
     // websites, apps & software: video loop
-    'assets/portfolio/motion/website-loop.mp4?v=5'
+    'assets/portfolio/motion/website-loop.mp4?v=6'
   ];
   // resting spots: [x%, y%, rotate deg, scale]; spot 0 is the front card
   var SLOTS = [[-6,10,-2,1],[-40,-26,-3,.9],[30,-36,2,.88],[44,2,3,.86],[-46,22,-4,.84],[6,-50,-1,.8],[-12,44,2,.82],[38,42,-2,.8]];
