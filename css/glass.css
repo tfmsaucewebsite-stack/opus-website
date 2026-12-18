@@ -131,3 +131,11 @@
 .tag:hover,.pill:not(.pill-solid):hover{background:rgba(255,255,255,.2)!important}
 .hdr::before{background:rgba(255,255,255,.2)!important}
 .quote-card .pill,.quote-card .round{background:transparent!important}
+/* CTA on photo: bright, readable button */
+.cta .pill,.cta .pill.pill-solid{background:#fff!important;color:#000!important;border-color:#fff!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.9)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.cta .pill *{color:#000!important}
+.cta .pill::after{display:none!important}
+.cta .pill .kb-bd,.cta .pill [class*="kb-"]{border-color:#fff!important}
+.cta .pill:hover{background:#000!important;color:#fff!important;border-color:#000!important}
+.cta .pill:hover *{color:#fff!important}
