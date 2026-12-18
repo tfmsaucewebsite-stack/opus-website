@@ -137,5 +137,6 @@
 .cta .pill *{color:#000!important}
 .cta .pill::after{display:none!important}
 .cta .pill .kb-bd,.cta .pill [class*="kb-"]{border-color:#fff!important}
-.cta .pill:hover{background:#000!important;color:#fff!important;border-color:#000!important}
-.cta .pill:hover *{color:#fff!important}
+.cta .pill .kb-bd{background:#fff!important;border-color:#fff!important}
+.cta .pill{background:transparent!important}
+.cta .pill:hover .kb-bd{background:#fff!important}
