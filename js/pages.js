@@ -275,20 +275,26 @@ PAGES.case = (slug) => {
 `};
 };
 
-PAGES.gallery = () => ({ title:`Gallery | Opus Communications`, html:`
+PAGES.gallery = () => { const PREV=8; return { title:`Gallery | Opus Communications`, html:`
   <section class="page-hero gal-hero">
     <h1 class="page-title">Gallery.</h1>
-    <div class="filters" role="tablist" aria-label="Gallery categories">
-      ${GAL_CATS.map((c,i)=>`<button class="tab" role="tab" aria-pressed="${i===0}" data-f="${c.id}">${esc(c.name)} <span class="cnt">${c.items.length}</span></button>`).join('')}
-    </div>
+    <p class="lead">Our work, sorted by discipline. Jump to a section or scroll through them all.</p>
   </section>
-  <section class="wrap" style="padding-bottom:clamp(88px,11vw,170px)" id="galGroups">
-    ${GAL_CATS.map((c,i)=>`
-    <div class="gal-group" data-g="${c.id}"${i?' hidden':''}>
-      <div class="gal-grid">${c.items.map((it,k)=>{const o=typeof it==='string'?{src:it}:it; return o.video?`<div class="gal-item gal-photo"><video src="${o.src}" poster="${o.poster}" muted loop playsinline autoplay preload="none" aria-label="${esc(c.name)} video ${k+1}"></video></div>`:`<button class="gal-item${o.photo?' gal-photo':''}" data-src="${o.src}" data-cap="${esc(c.name)} · ${k+1} of ${c.items.length}" aria-label="Open ${esc(c.name)} image ${k+1}"><img src="${o.src}" alt="${esc(c.name)} ${k+1}" loading="lazy" decoding="async"></button>`}).join('')}</div>
-    </div>`).join('')}
-  </section>
-`});
+  <nav class="gal-jump" aria-label="Gallery sections"><div class="gal-jump-in">
+    ${GAL_CATS.map(c=>`<a class="tab" href="#/gallery/${c.id}" data-f="${c.id}">${esc(c.name)} <span class="cnt">${c.items.length}</span></a>`).join('')}
+  </div></nav>
+  <div class="wrap gal-sections" id="galGroups">
+    ${GAL_CATS.map(c=>`
+    <section class="gal-sec gal-group" id="gal-${c.id}" data-g="${c.id}" aria-labelledby="galh-${c.id}">
+      <header class="gal-sec-head">
+        <div><h2 class="h2" id="galh-${c.id}">${esc(c.name)}</h2><p>${esc(c.desc)}</p></div>
+        <span class="gal-count">${c.items.length} ${c.items.length===1?'piece':'pieces'}</span>
+      </header>
+      <div class="gal-grid">${c.items.map((it,k)=>{const o=typeof it==='string'?{src:it}:it; const more=k>=PREV?' gal-more':''; return o.video?`<div class="gal-item gal-photo${more}"><video src="${o.src}" poster="${o.poster}" muted loop playsinline preload="none" aria-label="${esc(c.name)} video ${k+1}"></video></div>`:`<button class="gal-item${o.photo?' gal-photo':''}${more}" data-src="${o.src}" data-cap="${esc(c.name)} · ${k+1} of ${c.items.length}" aria-label="Open ${esc(c.name)} image ${k+1}"><img src="${o.src}" alt="${esc(c.name)} ${k+1}" loading="lazy" decoding="async"></button>`}).join('')}</div>
+      ${c.items.length>PREV?`<button class="pill gal-toggle" type="button" aria-expanded="false" data-more="${c.items.length-PREV}">Show all ${c.items.length}</button>`:''}
+    </section>`).join('')}
+  </div>
+`};};
 
 PAGES.faqs = () => ({ title:`FAQs | Opus Communications`, html:`
   <section class="page-hero">

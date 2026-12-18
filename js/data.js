@@ -202,12 +202,16 @@ const DATA = {
 
 const GAL_CATS = (()=>{ const g=id=>DATA.gallery.find(x=>x.id===id).items;
   return [
-    {id:`events`,name:`Events & exhibitions`,items:g('events')},
-    {id:`3d`,name:`3D visualization`,items:g('3d')},
-    {id:`motion`,name:`Motion`,items:g('motion')},
-    {id:`graphic`,name:`Graphic design`,items:[...g('graphic'),...g('logos'),...g('reports')]},
-    {id:`packaging`,name:`Packaging`,items:g('packaging')},
-    {id:`production`,name:`Production & gifts`,items:[...g('production'),...g('factory'),...g('wood'),...g('samples')]}
+    {id:`graphic`,name:`Graphic design`,desc:`Campaign key visuals, social media posts and print ads.`,items:g('graphic')},
+    {id:`logos`,name:`Logo design`,desc:`Brand marks and identities we created.`,items:g('logos')},
+    {id:`reports`,name:`Reports & journals`,desc:`Annual reports and quarterly journals, designed and printed.`,items:g('reports')},
+    {id:`packaging`,name:`Packaging`,desc:`Boxes, labels and packaging systems.`,items:g('packaging')},
+    {id:`3d`,name:`3D visualization`,desc:`Product, interior and exterior renders.`,items:g('3d')},
+    {id:`motion`,name:`Motion & video`,desc:`3D animation, OVCs and video production.`,items:g('motion')},
+    {id:`events`,name:`Events & exhibitions`,desc:`Stalls, stages and event branding, from design to on-site setup.`,items:g('events')},
+    {id:`production`,name:`Production & printing`,desc:`Printing, signage and fabrication work.`,items:g('production')},
+    {id:`factory`,name:`Factory & woodwork`,desc:`Our own factory and in-house wooden fabrication.`,items:[...g('factory'),...g('wood')]},
+    {id:`samples`,name:`Corporate gifts`,desc:`Sample gifts made for clients.`,items:g('samples')}
   ];})();
 const NAV = [[`#/work`,`Work`],[`#/services`,`Services`],[`#/about`,`About`],[`#/gallery`,`Gallery`],[`#/faqs`,`FAQs`]];
 

@@ -79,11 +79,25 @@ function bindTestimonials(){
 }
 function bindGallery(){
   const groups = $('#galGroups'); if(!groups) return;
-  const btns = $$('.filters .tab');
-  btns.forEach(b => b.addEventListener('click', () => {
-    btns.forEach(x => x.setAttribute('aria-pressed', x===b));
-    $$('.gal-group', groups).forEach(g => g.hidden = g.dataset.g!==b.dataset.f);
+  // show all / show less per section
+  $$('.gal-toggle', groups).forEach(t => t.addEventListener('click', () => {
+    const sec = t.closest('.gal-sec'), open = t.getAttribute('aria-expanded') !== 'true';
+    sec.classList.toggle('expanded', open); t.setAttribute('aria-expanded', open);
+    t.textContent = open ? 'Show less' : `Show all ${$$('.gal-item', sec).length}`;
+    if(open) $$('video', sec).forEach(v => { v.preload = 'metadata'; });
+    else sec.scrollIntoView({behavior:'smooth', block:'start'});
   }));
+  // jump bar: highlight the section in view
+  const tabs = $$('.gal-jump .tab');
+  tabs.forEach(a => a.addEventListener('click', e => { e.preventDefault(); const sec = document.getElementById('gal-'+a.dataset.f); if(!sec) return;
+    const y = sec.getBoundingClientRect().top + scrollY - 140; history.replaceState(null,'',a.getAttribute('href'));
+    if(window.lenis) lenis.scrollTo(y,{duration:1.1}); else scrollTo({top:y,behavior:'smooth'}); }));
+  const mark = id => tabs.forEach(x => x.setAttribute('aria-current', x.dataset.f === id ? 'true' : 'false'));
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ mark(e.target.dataset.g); const a = tabs.find(x => x.dataset.f === e.target.dataset.g); if(a) a.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'}); } }), {rootMargin:'-45% 0px -50% 0px'});
+  $$('.gal-sec', groups).forEach(s => io.observe(s));
+  // videos play only while on screen
+  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if(e.isIntersecting){ v.play().catch(()=>{}); } else v.pause(); }), {rootMargin:'100px'});
+  $$('video', groups).forEach(v => vio.observe(v));
   const lb = $('#lightbox'), img = $('#lbImg'), cap = $('#lbCap');
   let list = [], idx = 0;
   const open = k => { idx = (k + list.length) % list.length; img.src = list[idx].dataset.src; img.alt = list[idx].dataset.cap; cap.textContent = list[idx].dataset.cap; };
@@ -176,7 +190,7 @@ function route(){
   bindFaqs(); bindApproach(); bindTestimonials(); bindGallery(); bindContact();
   stackCards = $$('#stack .svc-card');
   const hero = $('#hero'); if(hero) requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('in')));
-  if(parts[0]==='gallery' && parts[1]){ const t=document.querySelector('#main .tab[data-f="'+parts[1]+'"]'); if(t) t.click(); }
+  if(parts[0]==='gallery' && parts[1]){ const sec=document.getElementById('gal-'+parts[1]); if(sec) setTimeout(()=>{ const y=sec.getBoundingClientRect().top+scrollY-(document.querySelector('.hdr')?.offsetHeight||80)-70; if(window.lenis) lenis.scrollTo(y,{immediate:true}); else scrollTo(0,y); },60); }
   updateChrome(); updateStack();
   firstLoad = false;
 }

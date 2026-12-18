@@ -57,7 +57,7 @@ DATA.socials = (DATA.socials||[]).filter(function(s){ return s[1] && s[1] !== '#
 
 /* where each service tag goes */
 DATA.tagLinks = {
-  'Brand strategy':'#/work/nli-securities-brand-launch','Logos':'#/gallery/graphic','Packaging':'#/gallery/packaging','Brochures':'#/gallery/graphic','Signage':'#/gallery/production','Corporate gifts':'#/gallery/production',
+  'Brand strategy':'#/work/nli-securities-brand-launch','Logos':'#/gallery/logos','Packaging':'#/gallery/packaging','Brochures':'#/gallery/reports','Signage':'#/gallery/production','Corporate gifts':'#/gallery/samples',
   'TV commercials (TVCs)':'#/work/phenix-poultry-one-egg-a-day-ovc','Online video ads (OVCs)':'#/work/omera-lpg-ovc-production','Motion graphics':'#/gallery/motion','Social media content':'#/gallery/graphic','Digital campaigns':'#/work/government-info-video-series',
   'Product renders':'#/gallery/3d','Interior visualization':'#/gallery/3d','Building exteriors':'#/gallery/3d',
   'Event planning':'#/gallery/events','Stage design':'#/gallery/events','Stand design & fabrication':'#/work/bridge-chemie-stall-fabrication-2024','Venue branding':'#/gallery/events','On-site setup':'#/work/bridge-chemie-exhibition-stall',
