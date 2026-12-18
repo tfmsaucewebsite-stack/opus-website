@@ -100,7 +100,12 @@ function bindGallery(){
   $$('video', groups).forEach(v => vio.observe(v));
   const lb = $('#lightbox'), img = $('#lbImg'), cap = $('#lbCap');
   let list = [], idx = 0;
-  const open = k => { idx = (k + list.length) % list.length; img.src = list[idx].dataset.src; img.alt = list[idx].dataset.cap; cap.textContent = list[idx].dataset.cap; };
+  const vid = $('#lbVid');
+  const open = k => { idx = (k + list.length) % list.length; const it = list[idx], v = it.dataset.video;
+    cap.textContent = it.dataset.cap;
+    if(v){ img.hidden = true; img.removeAttribute('src'); vid.hidden = false; vid.poster = it.dataset.src; vid.src = v; vid.muted = false; vid.play().catch(()=>{ vid.muted = true; vid.play().catch(()=>{}); }); }
+    else { vid.pause(); vid.removeAttribute('src'); vid.load(); vid.hidden = true; img.hidden = false; img.src = it.dataset.src; img.alt = it.dataset.cap; } };
+  lb.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); });
   groups.addEventListener('click', e => {
     const it = e.target.closest('.gal-item'); if(!it) return;
     list = $$('.gal-item', it.closest('.gal-grid')); open(list.indexOf(it));
