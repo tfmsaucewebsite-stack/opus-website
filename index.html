@@ -60,14 +60,13 @@ document.addEventListener('error', function(e){
 <footer class="site-footer" id="footer" data-theme="dark"></footer>
 
 <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
-  <div class="lb-inner">
+  <div class="lb-inner"><button class="round" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="lb-img"><img id="lbImg" alt=""><video id="lbVid" controls playsinline loop hidden></video></div>
     <div class="lb-bar">
       <p id="lbCap"></p>
       <div class="lb-nav">
         <button class="round" id="lbPrev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
         <button class="round" id="lbNext" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
-        <button class="round" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
     </div>
   </div>
