@@ -6,7 +6,7 @@ document.documentElement.classList.add('js');
    ========================================================= */
 /* Images live in the assets/ folder next to this file. */
 const ASSETS = window.__ASSETS || {};
-const A = p => ASSETS[p] || ('assets/' + p);
+const A = p => ASSETS[p] || ('assets/' + p + (/\.(webp|jpg|png)$/.test(p) ? '?v=3' : ''));
 const DATA = {
   company: `Opus Communications`,
   phones: [`+880 1711 387708`, `+880 1911 484826`],
