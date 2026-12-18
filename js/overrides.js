@@ -63,3 +63,7 @@ DATA.tagLinks = {
   'Event planning':'#/gallery/events','Stage design':'#/gallery/events','Stand design & fabrication':'#/work/bridge-chemie-stall-fabrication-2024','Venue branding':'#/gallery/events','On-site setup':'#/work/bridge-chemie-exhibition-stall',
   'Business websites':'https://www.thegreensbd.com/','Landing pages':'https://kinetik-next.vercel.app/','Mobile & desktop apps':'https://coffee-nine-brown.vercel.app/','Dashboards':'#/contact','Technical support':'#/contact'
 };
+
+/* removed: NLI Securities case study */
+DATA.cases = DATA.cases.filter(function(c){ return c.slug !== 'nli-securities-brand-launch'; });
+DATA.tagLinks['Brand strategy'] = '#/gallery/logos';
