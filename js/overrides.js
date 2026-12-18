@@ -11,7 +11,7 @@ DATA.faqs = [
   [`Do you produce videos, OVCs, and motion graphics?`,`Yes. We produce online video commercials (OVCs), informational videos, and motion graphics. We also handle video editing and post-production for campaigns and events.`],
   [`How does a new project start?`,`Tell us about your business, audience, goals, and timeline. We’ll discuss what you need, agree on the scope and deliverables, and develop a creative direction for your approval.`],
   [`Can you support long-term brand communication?`,`Yes. We work with brands on an ongoing basis, helping plan campaigns, create digital content, and support events. We keep your messaging and visual identity consistent across channels.`],
-  [`How can I contact you?`,`Email us at info@opusbd.com or opusbd1@gmail.com, call +880 1711 387708 or 01753366771, or visit us at R-4, H-145 (4th floor), Mohakhali DOHS, Dhaka-1212.`]
+  [`How can I contact you?`,`Email us at opusbd1@gmail.com, call +880 1711 387708 or 01753366771, or visit us at R-4, H-145 (4th floor), Mohakhali DOHS, Dhaka-1212.`]
 ];
 /* Service cards, in display order */
 DATA.services = [
@@ -49,8 +49,8 @@ DATA.caseLogos = {
 };
 /* contact details */
 DATA.phones = ['+880 1711 387708', '+880 1753 366771'];
-DATA.email = 'info@opusbd.com';
-DATA.email2 = 'opusbd1@gmail.com';
+DATA.email = 'opusbd1@gmail.com';
+DATA.email2 = '';
 DATA.address = 'R-4, H-145 (4th floor), Mohakhali DOHS, Dhaka-1212';
 DATA.mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('House 145, Road 4, Mohakhali DOHS, Dhaka 1212');
 DATA.socials = (DATA.socials||[]).filter(function(s){ return s[1] && s[1] !== '#'; });
