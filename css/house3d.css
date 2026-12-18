@@ -41,3 +41,16 @@
 .h3d-facts div{padding:14px 0;border-top:1px solid rgba(255,255,255,.14)}
 .h3d-facts dt{font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:4px}
 .h3d-facts dd{margin:0;color:rgba(255,255,255,.8)}
+
+/* ---------- each showcase fits one screen, controls included ---------- */
+.h3d-tag{position:absolute!important}
+.h3d-block{min-height:0}
+@media (min-width:700px){
+  .h3d-stage{aspect-ratio:auto!important;height:clamp(320px,calc(100dvh - 330px),56.25vw)}
+  .h3d-cmp{width:min(100%,calc((100dvh - 330px) * 1448 / 1086));margin-inline:auto}
+  .h3d-block{gap:14px}
+  .h3d-head{align-items:center}
+  .h3d-head h3{font-size:clamp(1.6rem,3vw,2.6rem)}
+  .h3d-head p{font-size:.98rem}
+  #h3dCase .h3d-bar,#h3dCase .h3d-facts{width:min(100%,calc((100dvh - 330px) * 1448 / 1086));margin-inline:auto}
+}
