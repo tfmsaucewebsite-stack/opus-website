@@ -170,3 +170,12 @@
   .contact-list a,.cs-back,#main dd a{display:inline-block;padding:8px 0}
   a.back,.back-link{padding:10px 0;display:inline-block}
 }
+
+/* service cards: frosted glass (heavy blur so stacked cards underneath stay hidden) */
+.svc-card{background:rgba(255,255,255,.5)!important;
+  -webkit-backdrop-filter:blur(48px) saturate(1.8) brightness(1.06)!important;backdrop-filter:blur(48px) saturate(1.8) brightness(1.06)!important;
+  border:1px solid rgba(255,255,255,.75)!important;
+  box-shadow:0 30px 70px -20px rgba(10,14,40,.22),inset 0 1px 0 rgba(255,255,255,1),inset 1px 0 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(10,20,60,.06),inset 0 30px 60px -40px rgba(255,255,255,.9)!important}
+.svc-card::after{display:block!important;content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:linear-gradient(165deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.08) 30%,rgba(255,255,255,0) 60%,rgba(170,190,255,.12) 100%)!important;mix-blend-mode:soft-light}
+.svc-card > *{position:relative;z-index:1}
