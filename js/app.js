@@ -15,7 +15,7 @@ function renderChrome(){
       <div><h2>Contact</h2><ul>${DATA.phones.map(p=>`<li><a href="${tel(p)}">${esc(p)}</a></li>`).join('')}<li><a href="mailto:${DATA.email}">${esc(DATA.email)}</a></li>${DATA.email2?`<li><a href="mailto:${DATA.email2}">${esc(DATA.email2)}</a></li>`:''}<li><a href="${DATA.mapUrl}" target="_blank" rel="noopener">${esc(DATA.address)}</a></li></ul></div>
     </div>
     <div class="ft-sectors"><span>Sectors we work with:</span>${DATA.sectors.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
-    <div class="ft-bottom"><p>© ${new Date().getFullYear()} Opus Communications</p><p>${esc(DATA.web)}</p></div>`;
+    <div class="ft-bottom"><p>© ${new Date().getFullYear()} Opus Communications</p><a class="aaab-badge" href="https://aaabangladesh.org/" target="_blank" rel="noopener" aria-label="Member of the Advertising Agencies Association of Bangladesh (AAAB)"><svg class="aaab-mark" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#e1251b" stroke-width="2.4" stroke-linejoin="miter"><path d="M5 37 L20 4 L35 37"/><path d="M11 37 L20 17 L29 37"/><path d="M16 37 L20 28 L24 37"/></g></svg><span><small>Official member</small><b>AAAB</b><em>Advertising Agencies Association of Bangladesh</em></span></a><p>${esc(DATA.web)}</p></div>`;
   $('#copyMail').addEventListener('click', async e => {
     const b = e.currentTarget;
     try { await navigator.clipboard.writeText("opusbd1@gmail.com"); } catch(_) {}

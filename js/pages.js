@@ -198,7 +198,7 @@ PAGES.about = () => ({ title:`About Us | Opus Communications`, html:`
     <h1 class="page-title">Who we are.</h1>
     <div class="about-intro">
       <p class="lead">${esc(DATA.about.lead)}</p>
-      <div class="body"><p>${esc(DATA.about.history)}</p><p>${esc(DATA.about.closing)}</p></div>
+      <div class="body"><p>${esc(DATA.about.history)}</p><p>${esc(DATA.about.closing)}</p><a class="aaab-badge" href="https://aaabangladesh.org/" target="_blank" rel="noopener" aria-label="Member of the Advertising Agencies Association of Bangladesh (AAAB)"><svg class="aaab-mark" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#e1251b" stroke-width="2.4" stroke-linejoin="miter"><path d="M5 37 L20 4 L35 37"/><path d="M11 37 L20 17 L29 37"/><path d="M16 37 L20 28 L24 37"/></g></svg><span><small>Official member</small><b>AAAB</b><em>Advertising Agencies Association of Bangladesh</em></span></a></div>
     </div>
     <div class="wide-img"><img src="${A('photos/about-meeting-room.webp')}" alt="Opus team workshop" loading="lazy" decoding="async"></div>
   </section>
