@@ -544,3 +544,4 @@ img.img-missing{opacity:0}
 .about-intro .aaab-badge{margin-top:18px}
 .ft-bottom .aaab-badge{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 .ft-bottom{flex-wrap:wrap;gap:14px;align-items:center}
+.aaab-badge{width:max-content;max-width:100%;align-self:flex-start;justify-self:start}
