@@ -179,3 +179,10 @@
 .svc-card::after{display:block!important;content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
   background:linear-gradient(165deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.08) 30%,rgba(255,255,255,0) 60%,rgba(170,190,255,.12) 100%)!important;mix-blend-mode:soft-light}
 .svc-card > *{position:relative;z-index:1}
+/* testimonial cards: keep plain outline buttons (override glass v3) */
+.quote-card .pill,.quote-card .round{background:transparent!important;border:1.5px solid #000!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none}
+.quote-card .pill::after,.quote-card .round::after{display:none!important}
+.quote-card .pill .kb-bd{border-color:#000!important;background:transparent!important}
+.quote-card .pill:hover,.quote-card .round:hover{background:#000!important;color:#fff!important}
+.quote-card .pill:hover *{color:#fff!important}
+@media (max-width:640px){.testi-stack{height:480px}.quote-card .qc-word{font-size:1.5rem}}
