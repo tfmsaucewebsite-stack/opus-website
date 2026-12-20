@@ -121,22 +121,6 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
   </section>
 
   ${partnersBlock()}
-
-  <section class="section wrap dark" data-theme="dark" aria-labelledby="t-h">
-    <div class="testi">
-      <h2 class="h2" id="t-h">What our clients say</h2>
-      <div class="testi-stack" id="testi">
-        ${DATA.cases.map((c,i)=>`
-        <article class="quote-card" style="background:${PASTELS[i%4]}" data-i="${i}">
-          <blockquote>“${esc(c.testimonial[0])}”</blockquote>
-          <a class="qc-logo" href="#/work/${c.slug}" aria-label="${esc(c.name)} project">${DATA.caseLogos&&DATA.caseLogos[c.slug]?`<img src="${DATA.caseLogos[c.slug]}" alt="${esc(c.client)} logo" loading="lazy" decoding="async">`:`<span class="qc-word">${esc(c.client)}</span>`}</a>
-          <footer>
-            <div><p><span class="client">${esc(c.testimonial[1])}</span><br>${esc(c.testimonial[2])}</p>${pill('#/work/'+c.slug,'View project')}</div>
-            <button class="round" data-next aria-label="Next testimonial">${ARROW}</button>
-          </footer>
-        </article>`).join('')}
-      </div>
-    </div>
   </section>
 
   <section class="section wrap dark" data-theme="dark" aria-labelledby="g-h" style="padding-top:0">
