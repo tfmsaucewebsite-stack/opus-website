@@ -121,9 +121,8 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
   </section>
 
   ${partnersBlock()}
-  </section>
 
-  <section class="section wrap dark" data-theme="dark" aria-labelledby="g-h" style="padding-top:0">
+  <section class="section wrap dark" data-theme="dark" aria-labelledby="g-h">
     <div class="gp-head"><h2 class="h2" id="g-h">Selected creative work</h2>${pill('#/gallery','View the gallery')}</div>
     <div class="gp-grid">
       ${[[DATA.gallery[0],0],[DATA.gallery[1],0],[DATA.gallery[3],0]].map(([g,k])=>`
