@@ -1,5 +1,5 @@
 /* Colour client logos (trimmed copies stored on this site) */
-DATA.partners = Array.from({length:30},(_,i)=>`assets/clients/client-${String(i+1).padStart(2,'0')}.webp`); // trimmed colour logos
+DATA.partners = Array.from({length:35},(_,i)=>`assets/clients/client-${String(i+1).padStart(2,'0')}.webp`); // trimmed colour logos
 DATA.partnerNames[17] = `MCL`; DATA.partnerNames[24] = `Probashi Palli Group`; DATA.partnerNames[28] = `Siraj Bhorsha Group`;
 DATA.faqs = [
   [`What does Opus Communications do?`,`We\u2019re a full-service marketing and communications agency. We help brands develop their strategy and bring it to life through branding, advertising, digital marketing, content production, events, and exhibitions.`],
@@ -67,3 +67,5 @@ DATA.tagLinks = {
 /* removed: NLI Securities case study */
 DATA.cases = DATA.cases.filter(function(c){ return c.slug !== 'nli-securities-brand-launch'; });
 DATA.tagLinks['Brand strategy'] = '#/gallery/logos';
+
+DATA.partnerNames.push(`Janata Bank`,`Dhaka Best Foods`,`True Onyx`,`Reliance Finance Limited`,`NTV`);
