@@ -64,6 +64,7 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
       </ul>
       <h1 class="sr-only">${esc(DATA.tagline)}</h1>
     </div>
+    <div class="hero-aaab"><a class="aaab-badge" href="https://aaabangladesh.org/" target="_blank" rel="noopener" aria-label="Member of the Advertising Agencies Association of Bangladesh (AAAB)"><svg class="aaab-mark" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#e1251b" stroke-width="2.4" stroke-linejoin="miter"><path d="M5 37 L20 4 L35 37"/><path d="M11 37 L20 17 L29 37"/><path d="M16 37 L20 28 L24 37"/></g></svg><span><small>Official member</small><b>AAAB</b><em>Advertising Agencies Association of Bangladesh</em></span></a></div>
   </section>
 
   <section class="section wrap" aria-labelledby="who-h">
