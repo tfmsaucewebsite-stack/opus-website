@@ -53,7 +53,7 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
   <section class="hero" id="hero">
     <p class="hero-type" aria-hidden="true">
       <span class="hero-line"><span>Thinking</span></span>
-      <span class="hero-line"><span><span class="hero-o"><video autoplay muted loop playsinline preload="metadata" poster="${A('photos/about-meeting-room.webp')}"><source src="${DATA.heroVideo}" type="video/mp4"></video></span>n a</span></span>
+      <span class="hero-line"><span><span class="hero-o"><video autoplay muted loop playsinline preload="metadata" poster="${A('photos/hero-o.webp')}"><source src="${DATA.heroVideo}" type="video/mp4"></video></span>n a</span></span>
       <span class="hero-line"><span>large scale.</span></span>
     </p>
     <div class="hero-row">

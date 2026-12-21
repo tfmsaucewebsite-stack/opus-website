@@ -68,7 +68,7 @@ function loadScript(u){return new Promise((res,rej)=>{const s=document.createEle
 let libP=null;
 function loadLib(){
   if(!libP)libP=(async()=>{
-    if(!window.THREE)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js");
+    if(!window.THREE)await loadScript("js/vendor/three.min.js");
     if(!THREE.GLTFLoader)await loadScript("js/vendor/GLTFLoader.js");
     if(!THREE.DRACOLoader)await loadScript("js/vendor/DRACOLoader.js");
   })().catch(e=>{libP=null;throw e;});
@@ -162,9 +162,15 @@ function initViewer(root,model){
   canvas.addEventListener("keydown",e=>{const k=e.key;if(k==="ArrowLeft")goal.az+=.2;else if(k==="ArrowRight")goal.az-=.2;else if(k==="ArrowUp")goal.el=Math.min(1.35,goal.el+.1);else if(k==="ArrowDown")goal.el=Math.max(.03,goal.el-.1);else if(k==="+"||k==="=")zoom(1);else if(k==="-")zoom(-1);else return;e.preventDefault();last=performance.now();kick();});
   function resize(){const r=vp.getBoundingClientRect();aspect=Math.max(.2,r.width/Math.max(1,r.height));R.setSize(Math.max(1,r.width),Math.max(1,r.height),false);cam.aspect=aspect;cam.updateProjectionMatrix();}
   let raf=0,vis=true,dead=false,first=true;const t0=performance.now();
+  /* adapt: soften resolution if the device can't keep up, and idle at 30fps on touch screens */
+  let dpr=R.getPixelRatio(),prev=0,slow=0,seen=0;
   const OFF={roof:[0,4.2,0],wall_left:[0,0,-3],wall_right:[3,0,0],column:[0,1.4,0],furniture:[0,.9,0]};
   function frame(now){
     raf=0;if(dead||!vis||document.hidden)return;
+    const busy=drag||now-last<1500||Math.abs(exG-ex)>.001||now-t0<4000;
+    if(coarse&&!busy&&now-prev<30){raf=requestAnimationFrame(frame);return;}
+    const dt=now-prev;prev=now;
+    if(busy&&dt<250&&++seen>20){slow=slow*.92+dt*.08;if(seen>50&&slow>30&&dpr>1){dpr=Math.max(1,dpr*.75);R.setPixelRatio(dpr);resize();seen=0;slow=0;}}
     const k=first&&reduceMotion?1:.08,idle=!drag&&now-last>2500&&!reduceMotion;
     if(Math.abs(exG-ex)>.0008){ex+=(exG-ex)*(reduceMotion?1:.08);shadowFrames=2;}else ex=exG;
     for(const n in OFF)if(parts[n])parts[n].position.set(home[n].x+OFF[n][0]*ex,home[n].y+OFF[n][1]*ex,home[n].z+OFF[n][2]*ex);

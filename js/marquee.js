@@ -5,7 +5,7 @@
     if(!sec || sec.querySelector('.logo-marquee') || !DATA.partners) return;
     var names = DATA.partnerNames || [];
     var set = DATA.partners.map(function(src, i){
-      return '<li><img src="' + src + '" alt="' + (names[i] || 'Client logo') + '" decoding="async"></li>';
+      return '<li><img src="' + src + '" alt="' + (names[i] || 'Client logo') + '" decoding="async" fetchpriority="low"></li>';
     }).join('');
     var box = document.createElement('div');
     box.className = 'logo-marquee';

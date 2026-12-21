@@ -39,7 +39,7 @@
     h.style.fontSize='100px';
     var fs=1e9;
     lines.forEach(function(l){ var s=l.firstElementChild; var pad=parseFloat(getComputedStyle(l).paddingLeft)||0; var w=s.getBoundingClientRect().width; if(w>0) fs=Math.min(fs,100*(avail-pad)/w*0.985); });
-    fs=Math.max(40,Math.min(fs, innerHeight*0.3));
+    fs=Math.max(40,Math.min(fs, innerHeight*(innerHeight<500?0.21:0.3)));
     h.style.fontSize=fs.toFixed(1)+'px';
   }
   var t; function q(){ clearTimeout(t); t=setTimeout(fit,60); }

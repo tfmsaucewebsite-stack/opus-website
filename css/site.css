@@ -1,3 +1,27 @@
+@font-face {
+  font-family: 'Inter Tight Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../assets/fonts/inter-tight-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter Tight Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../assets/fonts/inter-tight-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Syne Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url(../assets/fonts/syne-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 
 /* ==========================================================
    OPUS COMMUNICATIONS — site styles
@@ -564,3 +588,27 @@ img.img-missing{opacity:0}
 @media (hover:none),(max-width:700px){
   .btn3d,.pill:not(.pill-solid),.tag,.round,.svc-card,.gp-card,.lm-track li,.faq-item,.stat,.hdr{-webkit-backdrop-filter:blur(10px) saturate(140%)!important;backdrop-filter:blur(10px) saturate(140%)!important}
 }
+
+/* ---------- platform pass ---------- */
+#main{min-height:100vh;min-height:100dvh}            /* footer no longer jumps while the page fills in */
+.about-intro>*,.who-top>*,.work-head>*,.two>*,.contact>*{min-width:0}
+.aaab-badge{max-width:100%;min-width:0}
+.aaab-badge span{min-width:0}
+@media (max-width:380px){
+  .giant{font-size:min(var(--fs-giant),17.5vw)}
+  .aaab-badge em{white-space:normal}
+}
+/* small glass pieces sit on flat colour: blurring behind each one costs a lot and shows nothing */
+.h3d-seg button,.dark .tag,.gal-toggle{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (hover:none),(max-width:700px){
+  html body :is(.btn3d,.pill,.tag,.round,.lm-track li,.faq-item,.stat,.h3d-hud span,.h3d-tag,.tab):not(#_){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+/* the browser can skip work for sections that are far away */
+.work-grid,.logos,.gal-grid{contain:layout style}
+@media (prefers-reduced-motion:reduce){.lm-track{animation:none!important}}
+.about-intro .body{grid-template-columns:minmax(0,1fr)}
+/* start the headline at its final fitted size so nothing shifts */
+#hero .hero-type{font-size:min(30vh,calc((100vw - 40px)*.1692))}
+@media (min-width:700px){#hero .hero-type{font-size:min(30vh,calc(91.6vw*.1692))}}
+@media (min-width:1100px){#hero .hero-type{font-size:min(30vh,calc(91.6vw*.1574))}}
+@media (max-height:499px){#hero .hero-type{font-size:min(21vh,calc(91.6vw*.1692))}}

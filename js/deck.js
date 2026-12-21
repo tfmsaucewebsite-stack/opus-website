@@ -7,7 +7,7 @@
     ['deck/3d-01','deck/3d-02','deck/3d-03','deck/3d-04','deck/3d-05','deck/3d-06','deck/3d-07','deck/3d-08'],
     ['deck/events-01','deck/events-02','deck/events-03','deck/events-04','deck/events-05','deck/events-06','deck/events-07','deck/events-08','deck/events-09'],
     // websites, apps & software: video loop
-    'assets/portfolio/motion/website-loop.mp4?v=6'
+    'assets/portfolio/motion/website-loop.mp4?v=7'
   ];
   // resting spots: [x%, y%, rotate deg, scale]; spot 0 is the front card
   var SLOTS = [[-6,10,-2,1],[-40,-26,-3,.9],[30,-36,2,.88],[44,2,3,.86],[-46,22,-4,.84],[6,-50,-1,.8],[-12,44,2,.82],[38,42,-2,.8]];
@@ -29,7 +29,12 @@
       m.innerHTML = '';
       m.setAttribute('role','img'); m.setAttribute('aria-label', name + ' — selected work');
       if(typeof deck === 'string'){ // video panel: plays on a loop, black background blends into the panel
-        m.innerHTML = '<video class="deck-video" src="' + deck + '" muted loop playsinline preload="metadata"' + (reduce ? '' : ' autoplay') + '></video>';
+        m.innerHTML = '<video class="deck-video" poster="' + deck.replace('.mp4?v=7','.webp?v=7') + '" muted loop playsinline preload="none"></video>';
+        // only fetch the clip once the card is close to the screen
+        var vid = m.firstChild, io = new IntersectionObserver(function(es){
+          if(!es.some(function(e){ return e.isIntersecting; })) return; io.disconnect();
+          vid.src = deck; if(!reduce){ vid.autoplay = true; var p = vid.play(); if(p && p.catch) p.catch(function(){}); }
+        }, {rootMargin:'500px 0px'}); io.observe(m);
         return;
       }
       var cards = deck.map(function(src, k){

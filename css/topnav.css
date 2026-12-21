@@ -128,3 +128,22 @@
   .topnav{overflow:visible!important;margin:0!important;padding:4px 0 8px!important;gap:clamp(5px,1.6vw,10px)!important;justify-content:space-between!important;-webkit-mask:none!important;mask:none!important;background:none!important}
   .topnav .btn3d{flex:1 1 0!important;min-width:0;padding:0 4px!important;font-size:clamp(.74rem,3.3vw,.9rem)!important;white-space:nowrap;justify-content:center;text-align:center}
 }
+
+/* very small phones: logo and Contact us stay on one line */
+@media (max-width:379px){
+  .hdr{column-gap:8px}
+  .hdr-logo img{height:34px}
+  .hdr-actions{gap:0}
+  .hdr-actions .pill{height:40px;padding:0 12px;font-size:.84rem;gap:.4em}
+}
+/* phone turned sideways: one-line header, headline sized to the short screen */
+@media (max-width:1099px) and (max-height:500px) and (orientation:landscape){
+  :root{--hdr:68px}
+  .hdr{flex-wrap:nowrap}
+  .hdr-logo img{height:34px}
+  .hdr .topnav{order:1!important;flex:1 1 auto!important;width:auto!important;padding:0!important}
+  .hdr .topnav .btn3d{height:36px;min-height:0}
+  .hdr-actions{order:2;margin-left:0}
+  .hdr-actions .pill{height:38px}
+  .hero{padding-top:calc(var(--hdr) + 22px)}
+}
