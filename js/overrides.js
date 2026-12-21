@@ -70,3 +70,4 @@ DATA.tagLinks['Brand strategy'] = '#/gallery/logos';
 
 DATA.partnerNames.push(`Janata Bank`,`Dhaka Best Foods`,`True Onyx`,`Reliance Finance Limited`,`NTV`);
 DATA.partnerNames.push(`Greens BD`,`Spiggle & Theis`,`Paragon Hotel and Resort`,`re:tune`,`Hotel Star Pacific`,`Noorjahan Grand`,`Realterm`);
+(function(){var i=DATA.partnerNames.indexOf('Greens BD');if(i>-1){DATA.partnerNames.splice(i,1);DATA.partners.splice(i,1);}})();
