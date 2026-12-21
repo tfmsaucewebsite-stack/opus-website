@@ -34,7 +34,7 @@
       }
       var cards = deck.map(function(src, k){
         var c = document.createElement('span'); c.className = 'deck-card';
-        c.innerHTML = '<img src="' + (/^https?:/.test(src) ? src : P + src + '.webp?v=4') + '" alt="" loading="lazy" decoding="async">';
+        c.innerHTML = '<img src="' + (/^https?:/.test(src) ? src : P + src + '.webp?v=5') + '" alt="" loading="lazy" decoding="async">';
         m.appendChild(c); place(c, k, deck.length); return c;
       });
       // ambient background: a blurred copy of the front card fills the panel

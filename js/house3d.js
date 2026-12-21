@@ -4,7 +4,7 @@
 "use strict";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const IMG={base:"assets/house/base.jpg",final:"assets/house/final.jpg"};
+const IMG={base:"assets/house/base.jpg?v=5",final:"assets/house/final.jpg?v=5"};
 
 const HTML=`<div class="h3d">
   <div class="h3d-block">

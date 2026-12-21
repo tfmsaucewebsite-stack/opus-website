@@ -48,3 +48,13 @@
   new MutationObserver(function(){ if(document.querySelector('#hero .hero-type:not([style])')) q(); }).observe(document.documentElement,{childList:true,subtree:true});
   fit();
 })();
+/* perf: pause autoplay videos while off screen, resume when visible */
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+    if(e.isIntersecting){ if(v.dataset.ioPaused){ delete v.dataset.ioPaused; var p=v.play(); if(p&&p.catch)p.catch(function(){}); } }
+    else if(!v.paused){ v.dataset.ioPaused='1'; v.pause(); }});},{rootMargin:'200px'});
+  function scan(){ document.querySelectorAll('video[autoplay],video.deck-video').forEach(function(v){ if(!v.dataset.io){ v.dataset.io='1'; io.observe(v);} }); }
+  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true}); scan();
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) document.querySelectorAll('video').forEach(function(v){ if(!v.paused){v.dataset.ioPaused='1';v.pause();} }); });
+})();

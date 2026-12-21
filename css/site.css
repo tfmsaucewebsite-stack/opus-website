@@ -560,3 +560,7 @@ img.img-missing{opacity:0}
 @media (max-width:560px){.work-grid{grid-template-columns:1fr 1fr!important}.work-grid .case-body h3{font-size:.85rem}.work-grid .tags{display:none}}
 .hero-aaab{margin-top:clamp(18px,3vw,34px);position:relative;z-index:2}
 .hero-aaab .aaab-badge{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 8px 24px rgba(10,14,40,.08),inset 0 1px 0 #fff;color:#111}
+/* perf: skip rendering offscreen sections; lighter glass on phones */
+@media (hover:none),(max-width:700px){
+  .btn3d,.pill:not(.pill-solid),.tag,.round,.svc-card,.gp-card,.lm-track li,.faq-item,.stat,.hdr{-webkit-backdrop-filter:blur(10px) saturate(140%)!important;backdrop-filter:blur(10px) saturate(140%)!important}
+}
