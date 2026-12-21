@@ -546,3 +546,15 @@ img.img-missing{opacity:0}
 .ft-bottom{flex-wrap:wrap;gap:14px;align-items:center}
 .aaab-badge{width:max-content;max-width:100%;align-self:flex-start;justify-self:start}
 #aura{opacity:.5!important}
+/* compact work cards */
+.work-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(12px,1.2vw,18px)!important}
+.work-grid .case:first-child{grid-column:auto!important}
+.work-grid .case-img,.work-grid .case:first-child .case-img{aspect-ratio:16/10!important}
+.work-grid .case{padding:7px}
+.work-grid .case-bar{font-size:.8rem;padding:4px 6px 8px}
+.work-grid .case-body{padding:10px 6px 6px;gap:8px}
+.work-grid .case-body h3{font-size:clamp(.92rem,1vw,1.05rem)}
+.work-grid .tag{font-size:.72rem;padding:4px 10px;min-height:0}
+.work-grid .tags{gap:6px}
+@media (max-width:1099px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:560px){.work-grid{grid-template-columns:1fr 1fr!important}.work-grid .case-body h3{font-size:.85rem}.work-grid .tags{display:none}}

@@ -71,3 +71,33 @@ DATA.tagLinks['Brand strategy'] = '#/gallery/logos';
 DATA.partnerNames.push(`Janata Bank`,`Dhaka Best Foods`,`True Onyx`,`Reliance Finance Limited`,`NTV`);
 DATA.partnerNames.push(`Greens BD`,`Spiggle & Theis`,`Paragon Hotel and Resort`,`re:tune`,`Hotel Star Pacific`,`Noorjahan Grand`,`Realterm`);
 (function(){var i=DATA.partnerNames.indexOf('Greens BD');if(i>-1){DATA.partnerNames.splice(i,1);DATA.partners.splice(i,1);}})();
+DATA.cases.push(
+ { slug:`bridge-chemie-stall-fabrication`, name:`Bridge Chemie`, client:`Bridge Chemie`, tags:[`Stall Fabrication`,`Exhibitions`],
+   title:`Designed and built Bridge Chemie's stall at DTG 2024.`,
+   summary:`Opus fabricated Bridge Chemie's exhibition stall at DTG – Dhaka International Textile & Garment Machinery Exhibition, held at International Convention City Bashundhara (ICCB), Dhaka.`,
+   img:`${A('work/bridge-chemie-stall-fabrication.webp')}`,
+   service:`Exhibition & Stall Fabrication`, duration:`DTG 2024, ICCB Dhaka`, date:`2024`,
+   challengeTitle:`A machinery stall that stands out on a busy exhibition floor`,
+   challenge:`Bridge Chemie needed a stall at DTG that could display working machinery, products and certifications while keeping the brand clearly visible to visitors across the hall.`,
+   approachTitle:`A branded, lit open stall built around the machines`,
+   steps:[[`Design`,[`Planned an open layout with room for machinery demos and visitor flow.`,`Used Bridge Chemie's orange and white with illuminated brand signage.`]],
+          [`Fabrication`,[`Built curved fascia, display shelving, a lit reception counter and LED floor edging.`,`Installed product shelves and certificate walls inside the stall.`]],
+          [`On-site setup`,[`Installed and finished the stall at ICCB for the exhibition days.`]]],
+   resultsTitle:`A clear brand presence at DTG`,
+   results:[`Fabricated Bridge Chemie's stall at DTG 2024, ICCB Dhaka.`,`Gave machinery, products and certifications a clean, branded setting.`,`Made the brand visible from across the exhibition floor.`],
+   ctaTitle:`Planning an exhibition stall?`, ctaText:`Opus designs, fabricates and installs exhibition stalls that put your brand and products in front of visitors.` },
+ { slug:`orion-footwear-stall-decoration`, name:`Orion Footwear`, client:`Orion Footwear`, tags:[`Stall Decoration`,`Trade Fair`],
+   title:`Built Orion Footwear's giant-shoe pavilion at DITF 2015.`,
+   summary:`Opus decorated Orion Footwear's pavilion at the Dhaka International Trade Fair 2015, with a giant shoe forming the entrance.`,
+   img:`${A('work/orion-footwear-stall-decoration.webp')}`,
+   service:`Exhibition & Stall Fabrication`, duration:`Dhaka International Trade Fair`, date:`2015`,
+   challengeTitle:`Getting noticed at the country's biggest trade fair`,
+   challenge:`At the Dhaka International Trade Fair, hundreds of pavilions compete for attention. Orion Footwear needed a pavilion visitors would remember and want to walk into.`,
+   approachTitle:`Turning the product into the entrance`,
+   steps:[[`Concept`,[`Made a giant shoe the centrepiece and doorway of the pavilion.`]],
+          [`Fabrication`,[`Built the oversized shoe structure with lighting for evening visits.`,`Finished the pavilion in Orion's blue with brand signage.`]],
+          [`Launch`,[`Prepared the pavilion for its ribbon-cutting opening at the fair.`]]],
+   resultsTitle:`A landmark pavilion`,
+   results:[`Built Orion Footwear's pavilion at DITF 2015.`,`Created a walk-in giant shoe entrance as the pavilion's landmark.`,`Gave the brand a memorable presence day and night.`],
+   ctaTitle:`Want a pavilion people remember?`, ctaText:`Opus creates trade-fair pavilions and stall decorations that draw visitors in.` }
+);

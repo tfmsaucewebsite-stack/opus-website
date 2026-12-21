@@ -101,7 +101,7 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
       <div><p class="h2">Creative work across brands.</p><p class="muted">Discover selected brand, exhibition, production, and communication projects from Opus.</p></div>
     </div>
     <div id="house3d"></div>
-    <div class="work-grid">${DATA.cases.slice(0,5).map(caseCard).join('')}</div>
+    <div class="work-grid">${DATA.cases.slice(0,8).map(caseCard).join('')}</div>
     <div class="work-more">${pill('#/work','View all case studies')}</div>
   </section>
 
@@ -221,9 +221,9 @@ PAGES.case = (slug) => {
     </dl>
   </section>
   <section class="wrap"><div class="cs-img"><img src="${c.img}" alt="${esc(c.title)}" loading="lazy" decoding="async"></div></section>
-  <section class="section wrap">
+  ${c.quote?`<section class="section wrap">
     <figure><blockquote class="pull">“${esc(c.quote[0])}”</blockquote><figcaption class="pull-by"><b>${esc(c.quote[1])}</b>${esc(c.quote[2])}</figcaption></figure>
-  </section>
+  </section>`:''}
   <section class="wrap" style="padding-bottom:clamp(88px,11vw,170px)">
     <div class="two">
       <div><p class="kicker">The challenge</p><h2 class="h3">${esc(c.challengeTitle)}</h2></div>
@@ -240,9 +240,9 @@ PAGES.case = (slug) => {
       <ul class="check">${c.results.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
     </div>
   </section>
-  <section class="section wrap">
+  ${c.testimonial?`<section class="section wrap">
     <figure class="cs-testi" style="background:${PASTELS[i%4]}"><blockquote class="pull">“${esc(c.testimonial[0])}”</blockquote><figcaption class="pull-by"><b>${esc(c.testimonial[1])}</b>${esc(c.testimonial[2])}</figcaption></figure>
-  </section>
+  </section>`:''}
   <section class="wrap" style="padding-bottom:clamp(88px,11vw,170px)">
     <a class="next-case" href="#/work/${next.slug}"><div><span>Next case study</span><strong>${esc(next.title)}</strong></div><span class="round" aria-hidden="true">${ARROW}</span></a>
   </section>
