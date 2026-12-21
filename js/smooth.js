@@ -3,7 +3,7 @@
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var lenis = null;
   if(window.Lenis){
-    lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 1 });
+    lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 });
     window.lenis = lenis;
     (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
     var lb = document.getElementById('lightbox');
@@ -12,14 +12,14 @@
   }
   var SEL = '.section .h2, .section .giant, .section .lead, .stat, .case, .gp-card, .faq-item, .team, .step, .svc-row, .wide-img, .mission, .slide, .logos img, .cta, .page-title, .page-hero .lead, .gal-item, .quote-card, .site-footer .ft-top, .site-footer .ft-grid';
   var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('rv-in'); io.unobserve(e.target); } });
+    es.forEach(function(e){ if(e.isIntersecting){ var t = e.target; t.classList.add('rv-in'); io.unobserve(t); setTimeout(function(){ t.style.transitionDelay = ''; }, 1200); } });
   }, { rootMargin: '0px 0px -6% 0px' });
   function scan(){
     document.querySelectorAll(SEL).forEach(function(el){
       if(el.classList.contains('rv') || el.closest('.hero') || el.closest('.svc-card') || el.closest('.testi-stack') && !el.classList.contains('quote-card')) return;
       if(el.classList.contains('quote-card')) return;
       var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-      el.style.transitionDelay = Math.min(sib % 8, 7) * 55 + 'ms';
+      el.style.transitionDelay = Math.min(sib % 6, 5) * 45 + 'ms';
       el.classList.add('rv'); io.observe(el);
     });
   }

@@ -123,7 +123,7 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
 PAGES.services = () => ({ title:`Services | Opus Communications`, html:`
   <section class="page-hero">
     <h1 class="page-title">Our services.</h1>
-    <div class="row"><p class="lead">360-degree creative services — ${esc(DATA.heroText.charAt(0).toLowerCase()+DATA.heroText.slice(1))}</p>${pill('#/contact','Start a project',true)}</div>
+    <div class="row"><p class="lead">${esc(DATA.heroText)}</p>${pill('#/contact','Start a project',true)}</div>
   </section>
   <section class="wrap"><div class="wide-img" style="margin:0 0 clamp(16px,2vw,28px)"><img src="${A('photos/services-hero.webp')}" alt="Opus Communications creative services" loading="lazy" decoding="async"></div></section>
   <section class="wrap" style="padding-bottom:clamp(88px,11vw,170px)">

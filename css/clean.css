@@ -1,0 +1,81 @@
+/* Final layer: calmer spacing, tidy grids, consistent buttons. Loaded last. */
+
+/* ---- rhythm ---- */
+.section{padding-block:clamp(64px,8.2vw,128px)}
+.page-hero{padding-block:calc(var(--hdr) + clamp(36px,6vw,96px)) clamp(40px,5vw,80px)}
+.h3d{margin:clamp(20px,3vw,40px) 0 clamp(44px,6vw,84px);gap:clamp(48px,6vw,84px)}
+.logo-marquee{margin-bottom:clamp(32px,4.5vw,72px)}
+
+/* ---- headings never break inside a word ---- */
+.giant{white-space:nowrap}
+.h2,.page-title,.case-body h3{text-wrap:balance}
+.lead,.muted,.stat p,.svc-card p{text-wrap:pretty}
+@media (min-width:900px){.team-head{grid-template-columns:auto minmax(0,1fr)}.team-head>:last-child{justify-self:end;max-width:44ch}}
+
+/* ---- project cards: no holes in the last row ---- */
+@media (min-width:1100px){
+  .work-grid{grid-template-columns:repeat(12,minmax(0,1fr))!important}
+  .work-grid .case,.work-grid .case:first-child{grid-column:span 3!important}
+  .work-grid .case:nth-last-child(3):nth-child(4n+1),.work-grid .case:nth-last-child(3):nth-child(4n+1)~.case{grid-column:span 4!important}
+  .work-grid .case:nth-last-child(2):nth-child(4n+1),.work-grid .case:nth-last-child(2):nth-child(4n+1)~.case{grid-column:span 6!important}
+}
+@media (max-width:1099px){
+  .work-grid .case:last-child:nth-child(odd){grid-column:1/-1!important}
+}
+.work-grid .case{transition:border-color .3s ease,transform .5s cubic-bezier(.22,1,.36,1),opacity .7s ease}
+@media (hover:hover){.work-grid .case.rv-in:hover{transform:translateY(-4px)}}
+
+/* ---- client logos: last row centred ---- */
+.logos{--n:6;--g:clamp(8px,1vw,14px);display:flex!important;flex-wrap:wrap;justify-content:center;gap:var(--g)!important}
+.logos img{flex:none;width:calc((100% - (var(--n) - 1)*var(--g))/var(--n))!important}
+@media (max-width:1099px){.logos{--n:5}}
+@media (max-width:700px){.logos{--n:3}.logos img{height:76px;padding:12px 14px!important}}
+
+/* ---- number boxes ---- */
+.stat{min-height:clamp(170px,17vw,250px)}
+@media (max-width:700px){
+  .stats{grid-template-columns:1fr 1fr!important;gap:10px}
+  .stat{min-height:168px;padding:20px 18px;gap:18px}
+  .stat .stat-num{font-size:2.6rem}
+  .stat p{font-size:.88rem}
+}
+
+/* ---- buttons: main action is solid, small labels on black are flat ---- */
+main .pill-solid:not(.cta *){background:#000!important}
+.dark .tag,.site-footer .tag,.h3d-seg button{background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important}
+.dark .tag::after,.site-footer .tag::after,.h3d-seg button::after{display:none!important}
+.h3d-seg button[aria-pressed="true"]{background:#fff!important;color:#000!important;border-color:#fff!important}
+.dark .faq-item{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important}
+.dark .faq-item::after,.dark .faq-item::before{display:none!important}
+.dark .faq-item .faq-q{font-weight:500}
+.svc-card .tag{background:rgba(255,255,255,.7)!important;border:1px solid rgba(10,14,40,.12)!important;box-shadow:none!important}
+.svc-card .tag:hover{background:#000!important;color:#fff}
+.svc-row .pill:not(.pill-solid),.svc-block .pill:not(.pill-solid){border-color:rgba(0,0,0,.25)!important;box-shadow:none!important}
+
+/* ---- labels over pictures stay readable ---- */
+html body .h3d-tag:not(#_),html body .h3d-hud span:not(#_){background:rgba(18,18,22,.62)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important}
+.cta>img{opacity:.7}
+.cta::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(6,8,16,.05) 15%,rgba(6,8,16,.82) 85%)}
+
+/* ---- team boxes and footer on small screens ---- */
+@media (max-width:700px){
+  .team{min-height:0;gap:10px;padding:22px}
+  .team h3{font-size:1.45rem}
+  .ft-grid{grid-template-columns:1fr 1.35fr!important;gap:30px 20px}
+  .ft-grid>:first-child{grid-column:1/-1}
+  .hero-facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;font-size:.78rem}
+  .hero-facts b{font-size:.92rem}
+  .site-footer{padding-top:56px}
+}
+
+/* ---- motion: shorter, softer ---- */
+.rv{transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.rv.rv-in{transform:none}
+:focus-visible{outline:2px solid #4a5bff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.rv{transform:none;transition:none}}
+.cta>img{z-index:0!important}
+.cta::before{z-index:1}
+main .dark .pill:not(.pill-solid):not(.cta *){background:transparent!important;border:1px solid rgba(255,255,255,.4)!important;box-shadow:none!important}
+main .dark .pill:not(.pill-solid):not(.cta *) .kb-bd{border-color:transparent!important}
+main .dark .pill:not(.pill-solid):not(.cta *)::after{display:none!important}
+.mv>* p,.mv>* h2,.mv>* h3,.mv .h3{max-width:none!important;text-wrap:pretty}

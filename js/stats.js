@@ -1,31 +1,24 @@
-/* Stat numbers count up as the boxes scroll into view (and back down if you scroll up) */
+/* Stat numbers count up once, when they come into view. Years and words stay as they are. */
 (function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var items = [];
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
+  function run(el){
+    var m = el.dataset.final.match(/^(\d+)(.*)$/), to = +m[1], t0 = 0;
+    requestAnimationFrame(function step(t){
+      t0 = t0 || t; var p = Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = Math.round(to * e) + m[2];
+      if(p < 1) requestAnimationFrame(step);
+    });
+  }
   function setup(){
-    items = [];
     document.querySelectorAll('.stat .stat-num').forEach(function(el){
-      if(!el.dataset.final) el.dataset.final = el.textContent.trim();
-      var m = el.dataset.final.match(/^(\d+)(.*)$/);   // "500+" -> 500 and "+"
-      if(!m) return;                                    // words like "Multi" stay as they are
-      el.setAttribute('aria-label', el.dataset.final);
-      items.push({el: el, to: +m[1], tail: m[2]});
-    });
-    update();
-  }
-  function update(){
-    var vh = innerHeight;
-    items.forEach(function(it){
-      var r = it.el.getBoundingClientRect();
-      // 0 when the number enters the bottom of the screen, 1 by the time it reaches 45% from the top
-      var p = reduce ? 1 : Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.55)));
-      var e = 1 - Math.pow(1 - p, 3);
-      it.el.textContent = Math.round(it.to * e) + it.tail;
+      if(el.dataset.final) return;
+      var v = el.dataset.final = el.textContent.trim(), m = v.match(/^(\d+)(.*)$/);
+      if(!m || reduce || /^(19|20)\d\d$/.test(v)) return;
+      el.setAttribute('aria-label', v); el.textContent = '0' + m[2];
+      var io = new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); run(el); } }, {threshold:.4});
+      io.observe(el);
     });
   }
-  var ticking = false;
-  addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; update(); }); } }, {passive:true});
-  addEventListener('resize', update);
   setup();
   addEventListener('hashchange', function(){ requestAnimationFrame(function(){ requestAnimationFrame(setup); }); });
 })();
