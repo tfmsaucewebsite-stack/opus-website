@@ -114,17 +114,6 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
 
   ${partnersBlock()}
 
-  <section class="section wrap dark" data-theme="dark" aria-labelledby="g-h">
-    <div class="gp-head"><h2 class="h2" id="g-h">Selected creative work</h2>${pill('#/gallery','View the gallery')}</div>
-    <div class="gp-grid">
-      ${[[DATA.gallery[0],0],[DATA.gallery[1],0],[DATA.gallery[3],0]].map(([g,k])=>`
-      <a class="gp-card" href="#/gallery">
-        <div class="gp-img"${g.items[k].photo?' style="padding:0"':''}><img src="${g.items[k].src||g.items[k]}" alt="${esc(g.title)}" loading="lazy"${g.items[k].photo?' style="object-fit:cover"':''}></div>
-        <div class="tags"><span class="tag">${esc(g.name)}</span></div>
-        <h3>${esc(g.title)}</h3>
-      </a>`).join('')}
-    </div>
-  </section>
 
 
   ${ctaBlock()}
