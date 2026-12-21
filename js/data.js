@@ -213,5 +213,5 @@ const GAL_CATS = (()=>{ const g=id=>DATA.gallery.find(x=>x.id===id).items;
     {id:`factory`,name:`Factory & woodwork`,desc:`Our own factory and in-house wooden fabrication.`,items:[...g('factory'),...g('wood')]},
     {id:`samples`,name:`Corporate gifts`,desc:`Sample gifts made for clients.`,items:g('samples')}
   ];})();
-const NAV = [[`#/work`,`Work`],[`#/services`,`Services`],[`#/about`,`About`],[`#/gallery`,`Gallery`],[`#/faqs`,`FAQs`]];
+const NAV = [[`#/about`,`About`],[`#/services`,`Services`],[`#/work`,`Work`],[`#/gallery`,`Gallery`],[`#/faqs`,`FAQs`]];
 
