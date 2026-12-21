@@ -94,14 +94,6 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
     </div>
   </section>
 
-  <section class="section wrap approach" aria-labelledby="ap-h">
-    <h2 class="h2" id="ap-h">Our approach.</h2>
-    <p>${esc(DATA.approachIntro)}</p>
-    <div class="tabs" role="tablist" aria-label="Approach steps">
-      ${DATA.approach.map((a,i)=>`<button class="tab" role="tab" id="ap-tab-${i}" aria-controls="ap-panel" aria-selected="${i===0}" data-i="${i}">${esc(a.name)}</button>`).join('')}
-    </div>
-    <div class="slide glass" id="ap-panel" role="tabpanel" aria-labelledby="ap-tab-0"></div>
-  </section>
 
   <section class="section wrap dark" data-theme="dark" aria-labelledby="work-h">
     <div class="work-head">
