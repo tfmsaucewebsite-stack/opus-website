@@ -101,3 +101,18 @@ DATA.cases.push(
    results:[`Built Orion Footwear's pavilion at DITF 2015.`,`Created a walk-in giant shoe entrance as the pavilion's landmark.`,`Gave the brand a memorable presence day and night.`],
    ctaTitle:`Want a pavilion people remember?`, ctaText:`Opus creates trade-fair pavilions and stall decorations that draw visitors in.` }
 );
+DATA.cases = DATA.cases.filter(function(c){ return c.slug !== 'bridge-chemie-exhibition-stall'; });
+DATA.cases.push({ slug:`benson-hedges-golden-line-av`, name:`Benson & Hedges`, client:`Benson & Hedges`, tags:[`Event AV`,`Creative Editing`],
+  title:`Produced the Golden Line opening event AV for Benson & Hedges.`,
+  summary:`Opus Communications produced an audio-visual presentation for Benson & Hedges' event celebrating the opening of the Golden Line filter, combining creative editing and visuals into a polished event experience.`,
+  img:`${A('work/benson-hedges-golden-line-av.webp')}`,
+  service:`Creative Advertising & Content Production`, duration:`Event AV`, date:``,
+  challengeTitle:`An opening-event AV that matches a premium launch`,
+  challenge:`Benson & Hedges needed an audio-visual piece for the Golden Line filter opening event that felt premium and held the audience's attention on the day.`,
+  approachTitle:`Creative editing and visuals built around the Golden Line`,
+  steps:[[`Direction`,[`Directed by Rayhanur Kabir, with art direction by Arif Haque.`]],
+         [`Visuals`,[`Built a rich gold-and-black look around craftsmanship and detail.`]],
+         [`Editing`,[`Edited the visuals into a polished presentation for the event.`]]],
+  resultsTitle:`A polished event presentation`,
+  results:[`Produced the Golden Line opening event AV for Benson & Hedges.`,`Combined creative editing and visuals into one presentation.`,`Delivered an engaging piece for the event audience.`],
+  ctaTitle:`Need an AV for your event?`, ctaText:`Opus produces event audio-visuals that make launches and openings feel polished and memorable.` });
