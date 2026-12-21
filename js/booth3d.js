@@ -52,15 +52,15 @@ const HTML=`<div class="h3d b3d">
 
 /* target x,y,z then azimuth, elevation, fitted width and height */
 const VIEWS={
-  corner:{name:"Corner view",t:[2,3,0],az:-.86,el:.17,w:20,h:11.4},
+  corner:{name:"Corner view",t:[2.2,3,.7],az:-.86,el:.17,w:21,h:11.4},
   aerial:{name:"Aerial view",t:[2.2,1.6,.2],az:-.8,el:.88,w:20,h:19},
   lounge:{name:"Lounge",t:[4.9,1.9,-1.9],az:-1.2,el:.2,w:8.4,h:5.8},
   desk:{name:"Reception",t:[-.6,1.7,5],az:-.62,el:.2,w:7.6,h:5.8}
 };
 const LIGHTS={
-  show:{sun:[-9,15,10],sunC:"#fff0dc",sunI:1.5,sky:"#dfe4f2",gnd:"#4a4038",hemiI:.42,exp:.95,led:3.2,screen:.9,gfx:.12,pt:1,envI:.75,floor:"#3a3a3f"},
-  hallday:{sun:[-7,17,12],sunC:"#ffffff",sunI:1.55,sky:"#eaf1ff",gnd:"#8d8780",hemiI:.5,exp:.86,led:1,screen:.45,gfx:0,pt:0,envI:.8,floor:"#77777c"},
-  hallnight:{sun:[10,14,8],sunC:"#8ea4ff",sunI:.22,sky:"#2b2f66",gnd:"#120b1a",hemiI:.3,exp:1.2,led:5.5,screen:1.5,gfx:.32,pt:2.1,envI:.22,floor:"#17182a"}
+  show:{sun:[-7,16,13],sunC:"#fff3e4",sunI:.55,sky:"#dfe3ee",gnd:"#5a5048",hemiI:.3,exp:.98,led:3.4,screen:.95,gfx:.2,pt:.6,spot:2.1,envI:.42,floor:"#3a3a3f",line:"#ffffff",lineO:.6},
+  hallday:{sun:[-7,17,12],sunC:"#ffffff",sunI:1.35,sky:"#f2f6ff",gnd:"#9a948c",hemiI:.42,exp:.86,led:1.2,screen:.5,gfx:.04,pt:0,spot:.2,envI:.62,floor:"#77777c",line:"#1d2430",lineO:.75},
+  hallnight:{sun:[-10,14,8],sunC:"#8ea4ff",sunI:.3,sky:"#3a4080",gnd:"#1a1424",hemiI:.38,exp:1.15,led:5.5,screen:1.4,gfx:.3,pt:1.2,spot:2.2,envI:.28,floor:"#17182a",line:"#b9c4ff",lineO:.6}
 };
 let ctl=null,cleanup=[];
 
@@ -117,24 +117,31 @@ function initViewer(root,model){
   const sun=new THREE.DirectionalLight(0xffffff,1);sun.castShadow=true;sun.shadow.mapSize.set(coarse?1024:2048,coarse?1024:2048);
   Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:70});sun.shadow.bias=-.0006;sun.shadow.normalBias=.05;sun.shadow.radius=3;sun.target.position.set(2,1,0);S.add(sun,sun.target);
   const hemi=new THREE.HemisphereLight(0xffffff,0x333333,.5);S.add(hemi);
-  const pts=[[1.1,9,[1,5.3,-4.2]],[1.2,9,[5.2,5.4,-1.5]],[1.1,8,[4.6,4.7,4.8]],[.9,8,[.6,4.6,4.8]]].map(([i,d,p])=>{const l=new THREE.PointLight(0xffd3a0,0,d,2);l.position.set(...p);l.userData.b=i;S.add(l);return l;});
-  const clay=new THREE.MeshStandardMaterial({color:new THREE.Color("#dedcd8").convertSRGBToLinear(),roughness:.85,side:THREE.DoubleSide}),wire=new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.22});
+  const pts=[[1.1,10,[3.4,4.6,-1.2]],[1,9,[1.4,4.4,4.6]]].map(([i,d,p])=>{const l=new THREE.PointLight(0xffd9b0,0,d,2);l.position.set(...p);l.userData.b=i;S.add(l);return l;});
+  /* downlights washing the two walls, like the real stand */
+  const spots=[[-1.5,-5.3,-1.9,-6.2],[1.6,-4.6,1.6,-5.7],[4.6,-4.6,4.6,-5.7],[5.9,-1.8,7,-1.8],[5.9,2,7,2],[5.9,5.4,7,5.4]].map(([x,z,tx,tz])=>{const l=new THREE.SpotLight(0xffe2bd,0,9,.62,.9,1.2);l.position.set(x,6.1,z);l.target.position.set(tx,2.4,tz);S.add(l,l.target);return l;});
+  const clay=new THREE.MeshStandardMaterial({color:new THREE.Color("#b4b1ac").convertSRGBToLinear(),roughness:.85,side:THREE.DoubleSide}),wire=new THREE.LineBasicMaterial({transparent:true,toneMapped:false});
 
   const cam=new THREE.PerspectiveCamera(30,1,.1,220),T=Math.tan(THREE.MathUtils.degToRad(15)),v3=a=>new THREE.Vector3(...a);
   const goal={view:"corner",az:VIEWS.corner.az,el:VIEWS.corner.el,t:v3(VIEWS.corner.t),zoom:1},cur={az:goal.az-.5,el:goal.el+.16,t:goal.t.clone(),r:0};
   let aspect=1,ex=0,exG=0,drag=false,last=0,shadowFrames=3,mode="render";
   const fitR=()=>{const v=VIEWS[goal.view];return Math.max(v.h/2/T,v.w/2/(T*aspect))*1.04/goal.zoom;};
-  const mk=p=>Object.assign({},p,{sun:v3(p.sun).normalize(),sunC:new THREE.Color(p.sunC),sky:new THREE.Color(p.sky),gnd:new THREE.Color(p.gnd),floor:new THREE.Color(p.floor).convertSRGBToLinear()});
-  let LT=mk(LIGHTS.show);const L=mk(LIGHTS.show),NUM=["sunI","hemiI","exp","led","screen","gfx","pt","envI"];
+  const mk=p=>Object.assign({},p,{sun:v3(p.sun).normalize(),sunC:new THREE.Color(p.sunC),sky:new THREE.Color(p.sky),gnd:new THREE.Color(p.gnd),floor:new THREE.Color(p.floor).convertSRGBToLinear(),line:new THREE.Color(p.line).convertSRGBToLinear()});
+  let LT=mk(LIGHTS.show);const L=mk(LIGHTS.show),NUM=["sunI","hemiI","exp","led","screen","gfx","pt","spot","envI","lineO"];
   function light(k){
     if(L.sun.distanceToSquared(LT.sun)>1e-5)shadowFrames=2;
-    L.sun.lerp(LT.sun,k).normalize();["sunC","sky","gnd","floor"].forEach(c=>L[c].lerp(LT[c],k));NUM.forEach(n=>L[n]+=(LT[n]-L[n])*k);
+    L.sun.lerp(LT.sun,k).normalize();["sunC","sky","gnd","floor","line"].forEach(c=>L[c].lerp(LT[c],k));NUM.forEach(n=>L[n]+=(LT[n]-L[n])*k);
     sun.position.copy(sun.target.position).addScaledVector(L.sun,34);sun.color.copy(L.sunC);sun.intensity=L.sunI;hemi.color.copy(L.sky);hemi.groundColor.copy(L.gnd);hemi.intensity=L.hemiI;R.toneMappingExposure=L.exp;
     if(mats.led)mats.led.emissiveIntensity=L.led;if(mats.screen)mats.screen.emissiveIntensity=L.screen;gfx.forEach(m=>m.emissiveIntensity=L.gfx);
-    pts.forEach(p=>p.intensity=p.userData.b*L.pt);Object.values(mats).concat(clay).forEach(m=>m.envMapIntensity=L.envI);ground.material.color.copy(L.floor);ground.material.envMapIntensity=L.envI*.6;
+    pts.forEach(p=>p.intensity=p.userData.b*L.pt);spots.forEach(p=>p.intensity=L.spot);wire.color.copy(L.line);wire.opacity=L.lineO;Object.values(mats).concat(clay).forEach(m=>m.envMapIntensity=L.envI);ground.material.color.copy(L.floor);ground.material.envMapIntensity=L.envI*.6;
   }
   const press=(a,val)=>$$(`[data-${a}]`,tools).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[a]===val)));
-  function setMode(m){mode=m;meshes.forEach(o=>{o.material=m==="render"?o.userData.mat:m==="clay"?clay:wire;});ground.visible=m!=="wire";press("mode",m);shadowFrames=2;kick();}
+  /* clean outline drawing, built the first time Wire is used */
+  let lines=null;
+  function setMode(m){mode=m;
+    if(m==="wire"&&!lines)lines=meshes.filter(o=>o.userData.mat.name!=="W_led").map(o=>{const l=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,28),wire);o.parent.add(l);l.position.copy(o.position);l.quaternion.copy(o.quaternion);l.scale.copy(o.scale);return l;});
+    if(lines)lines.forEach(l=>l.visible=m==="wire");
+    meshes.forEach(o=>{o.visible=m!=="wire";if(m!=="wire")o.material=m==="clay"?clay:o.userData.mat;});ground.visible=m!=="wire";press("mode",m);shadowFrames=2;kick();}
   function setLight(k){LT=mk(LIGHTS[k]);$$(".h3d-sky",vp).forEach(e=>e.classList.toggle("on",e.classList.contains(k)));press("light",k);kick();}
   function setView(k){const v=VIEWS[k];goal.view=k;goal.az=v.az+Math.round((cur.az-v.az)/(2*Math.PI))*2*Math.PI;goal.el=v.el;goal.t.set(...v.t);goal.zoom=1;last=performance.now();$("[data-name]",root).textContent=v.name;press("view",k);kick();}
   const zoom=d=>{goal.zoom=Math.min(2.6,Math.max(.7,goal.zoom*(d>0?1.25:.8)));last=performance.now();kick();};
@@ -175,7 +182,7 @@ function initViewer(root,model){
   resize();kick();vp.classList.add("ready");
   ctl={setView,setMode,setLight};
   cleanup.push(()=>{dead=true;ctl=null;if(raf)cancelAnimationFrame(raf);io.disconnect();ro.disconnect();document.removeEventListener("visibilitychange",kick);
-    try{meshes.forEach(o=>o.geometry.dispose());Object.values(mats).forEach(m=>{if(m.map)m.map.dispose();m.dispose();});R.dispose();R.forceContextLoss();}catch(e){}});
+    try{meshes.forEach(o=>o.geometry.dispose());if(lines)lines.forEach(l=>l.geometry.dispose());Object.values(mats).forEach(m=>{if(m.map)m.map.dispose();m.dispose();});R.dispose();R.forceContextLoss();}catch(e){}});
 }
 
 function initCompare(root){
