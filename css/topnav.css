@@ -123,3 +123,8 @@
   .hdr.hdr-hidden .topnav .btn3d{transform:translateY(-14px) scale(.96);opacity:0}
   .hdr::before{transition:opacity .6s ease,transform .8s cubic-bezier(.22,1,.36,1)}
 }
+/* mobile/tablet nav: fixed row, all buttons fit, no scroll or clipped edge */
+@media (max-width:1099px){
+  .topnav{overflow:visible!important;margin:0!important;padding:4px 0 8px!important;gap:clamp(5px,1.6vw,10px)!important;justify-content:space-between!important;-webkit-mask:none!important;mask:none!important;background:none!important}
+  .topnav .btn3d{flex:1 1 0!important;min-width:0;padding:0 4px!important;font-size:clamp(.74rem,3.3vw,.9rem)!important;white-space:nowrap;justify-content:center;text-align:center}
+}
