@@ -3,7 +3,7 @@
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var lenis = null;
   if(window.Lenis){
-    lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 });
+    lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 1 });
     window.lenis = lenis;
     (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
     var lb = document.getElementById('lightbox');
@@ -32,4 +32,11 @@
     if(e.target.closest('.filters .tab')) requestAnimationFrame(function(){ if(lenis) lenis.resize(); });
     var a = e.target.closest('.faq-q'); if(a && lenis) setTimeout(function(){ lenis.resize(); }, 500);
   });
+})();
+
+/* the colour-shifting email only animates while the footer is on screen */
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var f = document.querySelector('.site-footer'); if(!f) return;
+  new IntersectionObserver(function(e){ f.classList.toggle('fx-on', e[0].isIntersecting); }).observe(f);
 })();

@@ -138,21 +138,25 @@ function bindContact(){
 let stackCards = [];
 function updateStack(){
   if(!stackCards.length) return;
+  // read every position first, then write, so the browser lays the page out once
+  const tops = stackCards.map(c => c.getBoundingClientRect());
+  if(tops[tops.length-1].bottom < -200 || tops[0].top > innerHeight + 200) return;
   stackCards.forEach((card,k) => {
-    const nxt = stackCards[k+1]; const veil = card.querySelector('.veil');
-    if(!nxt){ card.style.transform=''; if(veil) veil.style.opacity=0; return; }
-    const r = card.getBoundingClientRect(), rn = nxt.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, 1 - (rn.top - r.top) / r.height));
-    card.style.transform = `scale(${1 - p*.06})`;
-    if(veil) veil.style.opacity = p*.55;
+    const last = k === stackCards.length-1;
+    const p = last ? 0 : Math.min(1, Math.max(0, 1 - (tops[k+1].top - tops[k].top) / tops[k].height));
+    const v = p.toFixed(4); if(card._p === v) return; card._p = v;
+    card.style.transform = p ? `scale(${1 - p*.06})` : '';
+    const veil = card._veil || (card._veil = card.querySelector('.veil')); if(veil) veil.style.opacity = p*.55;
   });
 }
 
 /* header / floating CTA colour on dark sections */
+let auraHidden = false;
 function updateChrome(){
   const darks = $$('[data-theme="dark"]');
   const isDarkAt = y => darks.some(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom >= y; });
   $('#hdr').classList.toggle('on-dark', isDarkAt(44));
+  auraHidden = darks.some(s => { const r = s.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; }); // nothing to draw behind solid black
   const fc = $('#floatCta');
   fc.classList.toggle('on-dark', isDarkAt(innerHeight - 50));
   const route = location.hash.replace(/^#/,'') || '/';
@@ -270,7 +274,7 @@ route();
   let sm = 0;
   let last = 0; const STEP = 1000/30;
   const frame = ts => {
-    if(!reduce && (document.hidden || ts - last < STEP)){ requestAnimationFrame(frame); return; }
+    if(!reduce && (document.hidden || auraHidden || ts - last < STEP)){ requestAnimationFrame(frame); return; }
     last = ts;
     const target = Math.min(1.5, scrollY / Math.max(1, innerHeight*4));
     sm += (target - sm) * .05;

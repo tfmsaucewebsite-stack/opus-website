@@ -161,6 +161,8 @@ function initViewer(root,model){
   canvas.addEventListener("touchmove",e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault();},{passive:false});
   canvas.addEventListener("keydown",e=>{const k=e.key;if(k==="ArrowLeft")goal.az+=.2;else if(k==="ArrowRight")goal.az-=.2;else if(k==="ArrowUp")goal.el=Math.min(1.35,goal.el+.1);else if(k==="ArrowDown")goal.el=Math.max(.03,goal.el-.1);else if(k==="+"||k==="=")zoom(1);else if(k==="-")zoom(-1);else return;e.preventDefault();last=performance.now();kick();});
   function resize(){const r=vp.getBoundingClientRect();aspect=Math.max(.2,r.width/Math.max(1,r.height));R.setSize(Math.max(1,r.width),Math.max(1,r.height),false);cam.aspect=aspect;cam.updateProjectionMatrix();}
+  /* hold the last picture while the page is being scrolled, unless the model itself is in use */
+  let scrollAt=-1e4;const onScroll=()=>{scrollAt=performance.now();};addEventListener("scroll",onScroll,{passive:true});
   let raf=0,vis=true,dead=false,first=true;const t0=performance.now();
   /* adapt: soften resolution if the device can't keep up, and idle at 30fps on touch screens */
   let dpr=R.getPixelRatio(),prev=0,slow=0,seen=0;
@@ -168,10 +170,11 @@ function initViewer(root,model){
   function frame(now){
     raf=0;if(dead||!vis||document.hidden)return;
     const busy=drag||now-last<1500||Math.abs(exG-ex)>.001||now-t0<4000;
-    if(coarse&&!busy&&now-prev<30){raf=requestAnimationFrame(frame);return;}
+    if(!first&&!drag&&now-scrollAt<160&&now-last>1500){prev=now;raf=requestAnimationFrame(frame);return;}
+    if(!busy&&now-prev<30){raf=requestAnimationFrame(frame);return;}
     const dt=now-prev;prev=now;
     if(busy&&dt<250&&++seen>20){slow=slow*.92+dt*.08;if(seen>50&&slow>30&&dpr>1){dpr=Math.max(1,dpr*.75);R.setPixelRatio(dpr);resize();seen=0;slow=0;}}
-    const k=first&&reduceMotion?1:.08,idle=!drag&&now-last>2500&&!reduceMotion;
+    const k=first&&reduceMotion?1:1-Math.pow(.92,Math.min(dt,50)/16.7),idle=!drag&&now-last>2500&&!reduceMotion;
     if(Math.abs(exG-ex)>.0008){ex+=(exG-ex)*(reduceMotion?1:.08);shadowFrames=2;}else ex=exG;
     for(const n in OFF)if(parts[n])parts[n].position.set(home[n].x+OFF[n][0]*ex,home[n].y+OFF[n][1]*ex,home[n].z+OFF[n][2]*ex);
     const az=goal.az+(idle?Math.sin((now-t0)/1000*.22)*.12:0);
@@ -187,7 +190,7 @@ function initViewer(root,model){
   const ro=new ResizeObserver(()=>{resize();kick();});ro.observe(vp);
   resize();kick();vp.classList.add("ready");
   ctl={setView,setMode,setLight};
-  cleanup.push(()=>{dead=true;ctl=null;if(raf)cancelAnimationFrame(raf);io.disconnect();ro.disconnect();document.removeEventListener("visibilitychange",kick);
+  cleanup.push(()=>{dead=true;ctl=null;if(raf)cancelAnimationFrame(raf);io.disconnect();ro.disconnect();document.removeEventListener("visibilitychange",kick);removeEventListener("scroll",onScroll);
     try{meshes.forEach(o=>o.geometry.dispose());if(lines)lines.forEach(l=>l.geometry.dispose());Object.values(mats).forEach(m=>{if(m.map)m.map.dispose();m.dispose();});R.dispose();R.forceContextLoss();}catch(e){}});
 }
 
@@ -214,6 +217,9 @@ function initCompare(root){
   $("[data-orbit]",root).addEventListener("click",()=>{if(ctl)ctl.setView("corner");$("[data-stage]",root).scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"});});
 }
 
+/* set the scene up in a quiet moment, not in the middle of a scroll */
+function calm(el){return new Promise(res=>{let at=0;const f=()=>{at=performance.now();};addEventListener("scroll",f,{passive:true});
+  const t=setInterval(()=>{const r=el.getBoundingClientRect(),seen=r.top<innerHeight*.6&&r.bottom>0;if(performance.now()-at>220||seen||!el.isConnected){clearInterval(t);removeEventListener("scroll",f);res();}},80);});}
 function clear(){cleanup.forEach(f=>{try{f();}catch(e){}});cleanup=[];}
 function mount(slot){
   clear();slot.dataset.ready="1";slot.innerHTML=HTML;initCompare(slot);
@@ -221,8 +227,8 @@ function mount(slot){
   const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
     let ok=false;try{const c=document.createElement("canvas");ok=!!(c.getContext("webgl2")||c.getContext("webgl"));}catch(e){}
     if(!ok)return fallback(slot);
-    loadLib().then(()=>loadModel(p=>{bar.style.transform="scaleX("+Math.min(1,p)+")";})).then(m=>{if(document.body.contains(vp))initViewer(slot,m);}).catch(e=>{console.error(e);if(document.body.contains(vp))fallback(slot);});
-  },{rootMargin:"500px 0px"});
+    loadLib().then(()=>loadModel(p=>{bar.style.transform="scaleX("+Math.min(1,p)+")";})).then(m=>calm(vp).then(()=>{if(document.body.contains(vp))initViewer(slot,m);})).catch(e=>{console.error(e);if(document.body.contains(vp))fallback(slot);});
+  },{rootMargin:"1600px 0px"});
   io.observe(vp);cleanup.push(()=>io.disconnect());
 }
 function check(){const s=document.getElementById("booth3d");if(s&&!s.dataset.ready)mount(s);else if(!s&&cleanup.length)clear();}

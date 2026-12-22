@@ -20,6 +20,8 @@
     c.style.zIndex = n - k;
   }
 
+  var scrolledAt = 0; addEventListener('scroll', function(){ scrolledAt = performance.now(); }, {passive:true});
+
   function build(){
     timers.forEach(clearInterval); timers = [];
     document.querySelectorAll('#stack .svc-media').forEach(function(m, i){
@@ -43,14 +45,30 @@
         m.appendChild(c); place(c, k, deck.length); return c;
       });
       // ambient background: a blurred copy of the front card fills the panel
-      var bg = document.createElement('span'); bg.className = 'deck-bg'; bg.setAttribute('aria-hidden','true');
-      function paint(c){ var u = c.querySelector('img').src; bg.style.backgroundImage = 'url("' + u + '")'; }
-      m.insertBefore(bg, m.firstChild); paint(cards[0]);
+      // (drawn once at thumbnail size and stretched, so there is no live blur to pay for)
+      var layers = [0,1].map(function(){ var v = document.createElement('canvas'); v.width = v.height = 48; v.className = 'deck-bg'; v.setAttribute('aria-hidden','true'); m.insertBefore(v, m.firstChild); return v; }), top = 0;
+      var tiny = document.createElement('canvas'); tiny.width = tiny.height = 7;
+      function paint(c){
+        var im = c.querySelector('img');
+        if(!im.complete || !im.naturalWidth){ im.addEventListener('load', function(){ paint(c); }, {once:true}); return; }
+        if(im.decode && !im._ok){ im.decode().catch(function(){}).then(function(){ im._ok = 1; paint(c); }); return; }
+        var v = layers[top = 1 - top], x = v.getContext('2d'), t = tiny.getContext('2d');
+        t.imageSmoothingQuality = x.imageSmoothingQuality = 'high';
+        t.drawImage(im, 0, 0, 7, 7); x.drawImage(tiny, .5, .5, 6, 6, 0, 0, 48, 48);
+        layers[top].classList.add('on'); layers[1 - top].classList.remove('on');
+      }
+      // fetch and decode the photos well before the panel is reached
+      var near = new IntersectionObserver(function(es){
+        if(!es.some(function(e){ return e.isIntersecting; })) return; near.disconnect();
+        cards.forEach(function(c){ var im = c.querySelector('img'); im.loading = 'eager';
+          (im.decode ? im.decode().catch(function(){}) : Promise.resolve()).then(function(){ im._ok = 1; c.classList.add('ready'); }); });
+        paint(cards[0]);
+      }, {rootMargin:'1000px 0px'}); near.observe(m);
       if(reduce) return;
       var order = cards.map(function(_, k){ return k; }), on = false;
       new IntersectionObserver(function(es){ on = es[0].isIntersecting; }).observe(m);
       timers.push(setInterval(function(){
-        if(!on || document.hidden) return;
+        if(!on || document.hidden || performance.now() - scrolledAt < 180) return; // never shuffle mid-scroll
         var front = cards[order.indexOf(0)];
         front.classList.add('deck-out');                  // lift off the top…
         order = order.map(function(k){ return (k - 1 + cards.length) % cards.length; });

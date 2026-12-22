@@ -79,3 +79,38 @@ main .dark .pill:not(.pill-solid):not(.cta *){background:transparent!important;b
 main .dark .pill:not(.pill-solid):not(.cta *) .kb-bd{border-color:transparent!important}
 main .dark .pill:not(.pill-solid):not(.cta *)::after{display:none!important}
 .mv>* p,.mv>* h2,.mv>* h3,.mv .h3{max-width:none!important;text-wrap:pretty}
+
+/* ==================== frame budget ====================
+   The colour field behind the page is already soft, so blurring it again costs a lot and changes nothing.
+   Only the header, menu and viewer controls keep live glass. */
+html body main :is(.svc-card,.btn3d,.pill,.tag,.round,.gp-card,.lm-track li,.faq-item,.stat,.tab,.glass,.mission,.h3d-hud span,.h3d-tag,.aaab-badge):not(#_),
+html body .hdr .btn3d:not(#_),html body .site-footer .tag:not(#_){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+main :is(.lm-track li,.tag,.gp-card,.stat,.svc-card)::after{mix-blend-mode:normal!important}
+main :is(.lm-track li,.stat)::after{display:none!important}
+.svc-card{background:linear-gradient(112deg,#fff 0%,#fdfdfe 52%,#f3f3fc 80%,#e9eefc 100%)!important;
+  box-shadow:0 24px 50px -24px rgba(10,14,40,.24),inset 0 1px 0 #fff!important;will-change:transform;backface-visibility:hidden}
+.svc-card::after{display:none!important}
+.lm-track li{background:rgba(255,255,255,.42)!important;box-shadow:0 6px 16px -8px rgba(10,14,40,.18),inset 0 1px 0 rgba(255,255,255,.9)!important}
+/* photo decks */
+.deck-bg{inset:0;width:100%;height:100%;transform:scale(1.02);filter:none;opacity:0;transition:opacity .9s ease}
+.deck-bg.on{opacity:1}
+.deck-card{will-change:transform;transition:transform 1s var(--k-out),opacity .45s}
+.svc-media.deck{contain:strict;isolation:isolate}
+@media (max-width:1099px){.svc-media.deck{contain:layout paint}}
+/* letters only need their own layer while they move */
+.kx-char{will-change:auto}
+/* always-on effects */
+.site-footer::after,.cta::after{animation:none!important}
+.k-rainbow,.stat .stat-num,.ft-mail a{animation:none}
+.site-footer.fx-on .ft-mail a{animation:k-rainbow 6s ease-in-out infinite}
+/* page changes: fade and slide only */
+#main{transition:opacity .22s ease,transform .22s ease}
+#main.pg-out{opacity:0;transform:translateY(-8px);filter:none}
+#main.pg-in{animation:pgInSoft .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes pgInSoft{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* stable page length, so scrolling never jumps */
+.site-footer,.cta,.logos-section{content-visibility:visible!important}
+.b3d-stage,.h3d-cmp{contain:layout paint}
+.deck-card{background:#e6e3de!important}
+.deck-card img{opacity:0;transition:opacity .35s ease}
+.deck-card.ready img{opacity:1}
