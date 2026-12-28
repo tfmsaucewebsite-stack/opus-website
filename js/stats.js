@@ -20,7 +20,7 @@
     });
   }
   setup();
-  addEventListener('hashchange', function(){ requestAnimationFrame(function(){ requestAnimationFrame(setup); }); });
+  addEventListener('opus:page', function(){ requestAnimationFrame(function(){ requestAnimationFrame(setup); }); });
 })();
 
 /* hero headline: scale so the longest line spans the full screen width */
@@ -36,7 +36,7 @@
     h.style.fontSize=fs.toFixed(1)+'px';
   }
   var t; function q(){ clearTimeout(t); t=setTimeout(fit,60); }
-  addEventListener('resize',q); addEventListener('hashchange',function(){setTimeout(fit,350);});
+  addEventListener('resize',q); addEventListener('opus:page',function(){fit();});
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   new MutationObserver(function(){ if(document.querySelector('#hero .hero-type:not([style])')) q(); }).observe(document.documentElement,{childList:true,subtree:true});
   fit();

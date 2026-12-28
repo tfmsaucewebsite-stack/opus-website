@@ -1,28 +1,3 @@
-/* ---------- footer + menu (rendered once) ---------- */
-function renderChrome(){
-  $('#menuNav').innerHTML = [...NAV,[`#/contact`,`Contact`]].map(([h,l])=>`<a href="${h}">${l}</a>`).join('');
-  $('#footer').innerHTML = `
-    <div class="ft-top">
-      <img src="${A('logo-white.png')}" alt="Opus Communications" width="190" height="56">
-      <div class="ft-mail"><a href="mailto:opusbd1@gmail.com">opusbd1@gmail.com</a>
-        <button class="round copy-btn" id="copyMail" aria-label="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span class="done">Copied</span></button>
-      </div>
-    </div>
-    <div class="ft-grid">
-      <div><p class="ft-about">${esc(DATA.footerAbout)}</p></div>
-      <nav aria-label="Footer"><h2>Menu</h2><ul>${[[`#/`,`Home`],...NAV,[`#/contact`,`Contact`]].map(([h,l])=>`<li><a href="${h}">${l}</a></li>`).join('')}</ul></nav>
-      ${DATA.socials.length?`<div><h2>Socials</h2><ul>${DATA.socials.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul></div>`:''}
-      <div><h2>Contact</h2><ul>${DATA.phones.map(p=>`<li><a href="${tel(p)}">${esc(p)}</a></li>`).join('')}<li><a href="mailto:${DATA.email}">${esc(DATA.email)}</a></li>${DATA.email2?`<li><a href="mailto:${DATA.email2}">${esc(DATA.email2)}</a></li>`:''}<li><a href="${DATA.mapUrl}" target="_blank" rel="noopener">${esc(DATA.address)}</a></li></ul></div>
-    </div>
-    <div class="ft-sectors"><span>Sectors we work with:</span>${DATA.sectors.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
-    <div class="ft-bottom"><p>© ${new Date().getFullYear()} Opus Communications</p><p>${esc(DATA.web)}</p></div>`;
-  $('#copyMail').addEventListener('click', async e => {
-    const b = e.currentTarget;
-    try { await navigator.clipboard.writeText("opusbd1@gmail.com"); } catch(_) {}
-    b.classList.add('copied'); setTimeout(()=>b.classList.remove('copied'), 1600);
-  });
-}
-
 /* ---------- interactions (bound after each render) ---------- */
 function bindFaqs(){
   $$('.faq-q').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded')!=='true')));
@@ -159,7 +134,7 @@ function updateChrome(){
   auraHidden = darks.some(s => { const r = s.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; }); // nothing to draw behind solid black
   const fc = $('#floatCta');
   fc.classList.toggle('on-dark', isDarkAt(innerHeight - 50));
-  const route = location.hash.replace(/^#/,'') || '/';
+  const route = location.pathname;
   fc.classList.toggle('show', route!=='/contact' && scrollY > innerHeight*.6);
 }
 let ticking = false;
@@ -181,43 +156,74 @@ $('#menu').inert = true;
 
 /* ---------- router ---------- */
 let firstLoad = true;
-function route(){
-  const path = (location.hash.replace(/^#/,'') || '/').replace(/\/+$/,'') || '/';
-  const parts = path.split('/').filter(Boolean);
-  let page;
-  if(!parts.length) page = PAGES.home();
-  else if(parts[0]==='work' && parts[1]) page = PAGES.case(parts[1]);
-  else if(PAGES[parts[0]] && !['case','notfound','home'].includes(parts[0])) page = PAGES[parts[0]]();
-  else page = PAGES.notfound();
-  document.title = page.title;
-  const main = $('#main');
-  main.innerHTML = page.html;
+/* old addresses looked like /#/about: send them to the real page */
+const legacy = () => { const m = location.hash.match(/^#(\/.*)$/); if(m) history.replaceState(null, '', m[1].replace(/^\/gallery\/(.+)$/, '/gallery#$1')); return !!m; };
+legacy();
+const cleanPath = () => decodeURI(location.pathname).replace(/\.html$/,'').replace(/\/index$/,'/').replace(/(.)\/+$/,'$1');
+if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+function jump(y){ if(window.lenis){ lenis.resize(); lenis.scrollTo(y, {immediate:true, force:true}); } scrollTo({top:y, behavior:'instant'}); }
+function toSection(smooth){
+  const sec = location.hash.length > 1 && document.getElementById('gal-' + location.hash.slice(1)); if(!sec) return false;
+  const y = sec.getBoundingClientRect().top + scrollY - (hdr.offsetHeight || 80) - 70;
+  if(smooth && window.lenis) lenis.scrollTo(y, {duration:1.1}); else jump(y); return true;
+}
+function setMeta(path){
+  const m = SEO.get(path); document.title = m.title;
+  const put = (sel, attr, v) => { const e = $(sel); if(e && v) e.setAttribute(attr, v); };
+  put('meta[name="description"]','content',m.desc); put('link[rel="canonical"]','href',m.url);
+  put('meta[property="og:title"]','content',m.title); put('meta[property="og:description"]','content',m.desc); put('meta[property="og:url"]','content',m.url); put('meta[property="og:image"]','content',m.image);
+}
+function route(y=0){
+  const path = cleanPath(), parts = path.split('/').filter(Boolean), main = $('#main');
+  // pages arrive with their content already in place; only draw when moving to another one
+  if(!(firstLoad && main.dataset.path === path)){
+    let page;
+    if(!parts.length) page = PAGES.home();
+    else if(parts[0]==='work' && parts[1]) page = PAGES.case(parts[1]);
+    else if(parts[0]==='services' && parts[1]) page = PAGES.service(parts[1]);
+    else if(parts.length===1 && ['about','services','work','gallery','faqs','contact'].includes(parts[0])) page = PAGES[parts[0]]();
+    else page = PAGES.notfound();
+    main.innerHTML = page.html; setMeta(path);
+  }
+  main.dataset.path = path;
   setMenu(false);
-  $$('#menuNav a').forEach(a => { if(a.getAttribute('href')==='#/'+(parts[0]||'')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  scrollTo(0,0);
+  $$('#menuNav a').forEach(a => { if(a.getAttribute('href')==='/'+(parts[0]||'')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   if(!firstLoad) main.focus({preventScroll:true});
   bindFaqs(); bindApproach(); bindTestimonials(); bindGallery(); bindContact();
   stackCards = $$('#stack .svc-card');
   const hero = $('#hero'); if(hero) requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('in')));
-  if(parts[0]==='gallery' && parts[1]){ const sec=document.getElementById('gal-'+parts[1]); if(sec) setTimeout(()=>{ const y=sec.getBoundingClientRect().top+scrollY-(document.querySelector('.hdr')?.offsetHeight||80)-70; if(window.lenis) lenis.scrollTo(y,{immediate:true}); else scrollTo(0,y); },60); }
+  if(y || !firstLoad) jump(y);
+  if(location.hash) setTimeout(() => toSection(false), firstLoad ? 300 : 60);
   updateChrome(); updateStack();
+  if(!firstLoad) dispatchEvent(new Event('opus:page'));
   firstLoad = false;
 }
 /* smooth page change: fade/lift out, swap, fade/lift in */
 let pgBusy = null;
-addEventListener('hashchange', () => {
+function change(y){
   const main = $('#main');
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ route(); return; }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ route(y); return; }
   clearTimeout(pgBusy);
   main.classList.remove('pg-in'); main.classList.add('pg-out');
   pgBusy = setTimeout(() => {
-    route();
+    route(y);
     main.classList.remove('pg-out'); void main.offsetWidth; main.classList.add('pg-in');
     setTimeout(() => main.classList.remove('pg-in'), 900);
-  }, 260);
+  }, 230);
+}
+document.addEventListener('click', e => {
+  if(e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a[href^="/"]'); if(!a || a.target || a.getAttribute('href').startsWith('/assets/')) return;
+  e.preventDefault();
+  const to = new URL(a.href), same = to.pathname === location.pathname;
+  history.replaceState({y:scrollY}, '');
+  if(same){ setMenu(false); if(to.hash !== location.hash) history.pushState(null, '', to.pathname + to.hash); if(!toSection(true)){ if(window.lenis) lenis.scrollTo(0); else scrollTo({top:0, behavior:'smooth'}); } return; }
+  history.pushState(null, '', to.pathname + to.search + to.hash); change(0);
 });
+addEventListener('popstate', () => { const moved = legacy() || $('#main').dataset.path !== cleanPath(); if(moved) change((history.state && history.state.y) || 0); else toSection(true); });
+addEventListener('pagehide', () => history.replaceState({y:scrollY}, ''));
 renderChrome();
-route();
+route((history.state && history.state.y) || 0);
 
 /* =========================================================
    Background ribbon — a slow, flowing colour band in the

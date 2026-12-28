@@ -3,7 +3,7 @@
 "use strict";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches, coarse=matchMedia("(pointer:coarse)").matches;
-const V="?v=1", DIR="assets/booth/";
+const V="?v=1", DIR="/assets/booth/";
 const SHOTS={front:{r:"1600 / 729",n:"front corner"},side:{r:"1600 / 843",n:"entrance side"},aerial:{r:"1600 / 1056",n:"aerial view"}};
 const src=(s,k)=>DIR+s+"-"+k+".webp"+V;
 const seg=(attr,items,on)=>items.map(([k,t,c])=>`<button type="button" data-${attr}="${k}" aria-pressed="${k===on}">${c?`<i class="h3d-dot" style="background:${c}"></i>`:""}${t}</button>`).join("");
@@ -68,13 +68,13 @@ function loadScript(u){return new Promise((res,rej)=>{const s=document.createEle
 let libP=null;
 function loadLib(){
   if(!libP)libP=(async()=>{
-    if(!window.THREE)await loadScript("js/vendor/three.min.js");
-    if(!THREE.GLTFLoader)await loadScript("js/vendor/GLTFLoader.js");
-    if(!THREE.DRACOLoader)await loadScript("js/vendor/DRACOLoader.js");
+    if(!window.THREE)await loadScript("/js/vendor/three.min.js");
+    if(!THREE.GLTFLoader)await loadScript("/js/vendor/GLTFLoader.js");
+    if(!THREE.DRACOLoader)await loadScript("/js/vendor/DRACOLoader.js");
   })().catch(e=>{libP=null;throw e;});
   return libP;
 }
-function loadModel(onP){return new Promise((res,rej)=>{const d=new THREE.DRACOLoader();d.setDecoderPath("js/vendor/draco/");const l=new THREE.GLTFLoader();l.setDRACOLoader(d);
+function loadModel(onP){return new Promise((res,rej)=>{const d=new THREE.DRACOLoader();d.setDecoderPath("/js/vendor/draco/");const l=new THREE.GLTFLoader();l.setDRACOLoader(d);
   l.load(DIR+"booth.glb"+V,g=>{d.dispose();res(g.scene);},e=>onP(e.loaded/(e.total||1012000)),rej);});}
 
 function makeEnv(R){

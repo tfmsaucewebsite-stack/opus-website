@@ -15,5 +15,5 @@
     sec.insertBefore(box, sec.firstChild);
   }
   build();
-  addEventListener('hashchange', function(){ requestAnimationFrame(function(){ requestAnimationFrame(build); }); });
+  addEventListener('opus:page', function(){ requestAnimationFrame(function(){ requestAnimationFrame(build); }); });
 })();

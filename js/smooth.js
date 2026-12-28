@@ -24,9 +24,8 @@
     });
   }
   scan();
-  addEventListener('hashchange', function(){
-    if(lenis) lenis.scrollTo(0, { immediate: true });
-    requestAnimationFrame(scan);
+  addEventListener('opus:page', function(){
+    requestAnimationFrame(function(){ scan(); if(lenis) lenis.resize(); });
   });
   document.addEventListener('click', function(e){
     if(e.target.closest('.filters .tab')) requestAnimationFrame(function(){ if(lenis) lenis.resize(); });

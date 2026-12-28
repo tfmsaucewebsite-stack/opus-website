@@ -129,7 +129,7 @@
   /* menu links flip in one after another */
   document.querySelectorAll('#menuNav a').forEach(function(a, i){ a.style.setProperty('--d', (.2 + i*.05).toFixed(2) + 's'); });
 
-  run();
-  addEventListener('hashchange', function(){ requestAnimationFrame(run); });
+  run(); document.documentElement.classList.add('ready');
+  addEventListener('opus:page', function(){ requestAnimationFrame(run); });
   document.fonts && document.fonts.ready.then(function(){ window.lenis && lenis.resize(); });
 })();

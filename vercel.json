@@ -38,5 +38,68 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.opusbd.com"
+        }
+      ],
+      "destination": "https://opusbd.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/faqs",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/:slug",
+      "destination": "/work/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/works",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/:id",
+      "destination": "/gallery#:id",
+      "permanent": true
+    },
+    {
+      "source": "/work/bridge-chemie-exhibition-stall",
+      "destination": "/work/bridge-chemie-stall-fabrication",
+      "permanent": true
+    },
+    {
+      "source": "/work/nli-securities-brand-launch",
+      "destination": "/work",
+      "permanent": true
+    }
   ]
 }

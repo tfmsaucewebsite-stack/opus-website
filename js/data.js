@@ -6,7 +6,7 @@ document.documentElement.classList.add('js');
    ========================================================= */
 /* Images live in the assets/ folder next to this file. */
 const ASSETS = window.__ASSETS || {};
-const A = p => ASSETS[p] || ('assets/' + p + (/\.(webp|jpg|png)$/.test(p) ? '?v=5' : ''));
+const A = p => ASSETS[p] || ('/assets/' + p + (/\.(webp|jpg|png)$/.test(p) ? '?v=5' : ''));
 const DATA = {
   company: `Opus Communications`,
   phones: [`+880 1711 387708`, `+880 1911 484826`],
@@ -19,7 +19,7 @@ const DATA = {
   footerAbout: `Opus Communications is a full-service marketing agency creating brand strategy, design, campaigns, events, exhibitions, production, and digital communication.`,
   sectors: [`Corporate`,`Financial`,`Industrial`,`Government`,`Consumer`,`Events & exhibitions`],
   heroVideo: `https://framerusercontent.com/assets/wgHWlu6sTglBDJ9jxgyB4tfvEY.mp4`,
-  tagline: `A full-service marketing agency for brand growth.`,
+  tagline: `Opus Communications: full-service advertising and marketing agency in Dhaka, Bangladesh`,
   heroText: `Opus Communications helps brands move from idea to strategy, design, activation, production, and delivery through complete 360-degree creative communication.`,
   who: `Opus Communications began its journey on July 1, 2012, building brand stories, creative assets, and marketing communication that help organizations connect with their audiences.`,
   stats: [
@@ -213,5 +213,5 @@ const GAL_CATS = (()=>{ const g=id=>DATA.gallery.find(x=>x.id===id).items;
     {id:`factory`,name:`Factory & woodwork`,desc:`Our own factory and in-house wooden fabrication.`,items:[...g('factory'),...g('wood')]},
     {id:`samples`,name:`Corporate gifts`,desc:`Sample gifts made for clients.`,items:g('samples')}
   ];})();
-const NAV = [[`#/about`,`About`],[`#/services`,`Services`],[`#/work`,`Work`],[`#/gallery`,`Gallery`],[`#/faqs`,`FAQs`]];
+const NAV = [[`/about`,`About`],[`/services`,`Services`],[`/work`,`Work`],[`/gallery`,`Gallery`],[`/faqs`,`FAQs`]];
 

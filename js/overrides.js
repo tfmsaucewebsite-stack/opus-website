@@ -1,5 +1,5 @@
 /* Colour client logos (trimmed copies stored on this site) */
-DATA.partners = Array.from({length:42},(_,i)=>`assets/clients/client-${String(i+1).padStart(2,'0')}.webp`); // trimmed colour logos
+DATA.partners = Array.from({length:42},(_,i)=>`/assets/clients/client-${String(i+1).padStart(2,'0')}.webp`); // trimmed colour logos
 DATA.partnerNames[17] = `MCL`; DATA.partnerNames[24] = `Probashi Palli Group`; DATA.partnerNames[28] = `Siraj Bhorsha Group`;
 DATA.faqs = [
   [`What does Opus Communications do?`,`We\u2019re a full-service marketing and communications agency. We help brands develop their strategy and bring it to life through branding, advertising, digital marketing, content production, events, and exhibitions.`],
@@ -17,23 +17,23 @@ DATA.faqs = [
 DATA.services = [
   { name:`Branding, Packaging & Print`, short:`Brand strategy, logos, packaging, brochures, signage and corporate gifts.`,
     why:`A clear brand system gives every communication a stronger foundation, from first impression to long-term recognition.`,
-    img:`assets/photos/service-brand.webp`,
+    img:`/assets/photos/service-brand.webp`,
     items:[`Brand strategy`,`Logos`,`Packaging`,`Brochures`,`Signage`,`Corporate gifts`] },
   { name:`Advertising & Digital Marketing`, short:`TV commercials (TVCs), online video ads (OVCs), motion graphics, social media content and digital campaigns.`,
     why:`Strong creative work turns brand messages into memorable campaigns that reach audiences on screen and online.`,
-    img:`assets/photos/service-creative.webp`,
+    img:`/assets/photos/service-creative.webp`,
     items:[`TV commercials (TVCs)`,`Online video ads (OVCs)`,`Motion graphics`,`Social media content`,`Digital campaigns`] },
   { name:`3D Design & Visualization`, short:`3D design and realistic renders for products, interiors and building exteriors.`,
     why:`Realistic renders let you see and approve a product, space or building before anything is made.`,
-    img:`assets/portfolio/3d/3d-01.webp`,
+    img:`/assets/portfolio/3d/3d-01.webp`,
     items:[`Product renders`,`Interior visualization`,`Building exteriors`] },
   { name:`Events & Exhibition Stands`, short:`Event planning, stage design, exhibition stand design and fabrication, venue branding and on-site setup.`,
     why:`Live experiences make brands tangible, turning exhibitions and events into memorable extensions of the brand story.`,
-    img:`assets/photos/service-events.webp`,
+    img:`/assets/work/bridge-chemie-stall-fabrication.webp`,
     items:[`Event planning`,`Stage design`,`Stand design & fabrication`,`Venue branding`,`On-site setup`] },
   { name:`Websites, Apps & Software`, short:`Business websites, landing pages, mobile and desktop apps, dashboards and technical support.`,
     why:`Reliable software helps teams work faster, serve customers better, and turn digital touchpoints into measurable business tools.`,
-    img:`assets/photos/service-dev.webp`,
+    img:`/assets/photos/service-dev.webp`,
     items:[`Business websites`,`Landing pages`,`Mobile & desktop apps`,`Dashboards`,`Technical support`] }
 ];
 /* Stats: third box now counts projects */
@@ -41,11 +41,11 @@ DATA.stats = DATA.stats.map(function(s){ return s[0] === '7' ? ['500+', 'Project
 
 /* testimonial brand logos (by case slug) */
 DATA.caseLogos = {
-  'phenix-poultry-one-egg-a-day-ovc': 'assets/clients/phenix.webp',
-  'omera-lpg-ovc-production': 'assets/clients/client-20.webp',
-  'bridge-chemie-stall-fabrication-2024': 'assets/clients/client-10.webp',
-  'bridge-chemie-exhibition-stall': 'assets/clients/client-10.webp',
-  'nli-securities-brand-launch': 'assets/clients/client-19.webp'
+  'phenix-poultry-one-egg-a-day-ovc': '/assets/clients/phenix.webp',
+  'omera-lpg-ovc-production': '/assets/clients/client-20.webp',
+  'bridge-chemie-stall-fabrication-2024': '/assets/clients/client-10.webp',
+  'bridge-chemie-exhibition-stall': '/assets/clients/client-10.webp',
+  'nli-securities-brand-launch': '/assets/clients/client-19.webp'
 };
 /* contact details */
 DATA.phones = ['+880 1711 387708', '+880 1753 366771'];
@@ -57,16 +57,16 @@ DATA.socials = (DATA.socials||[]).filter(function(s){ return s[1] && s[1] !== '#
 
 /* where each service tag goes */
 DATA.tagLinks = {
-  'Brand strategy':'#/work/nli-securities-brand-launch','Logos':'#/gallery/logos','Packaging':'#/gallery/packaging','Brochures':'#/gallery/reports','Signage':'#/gallery/production','Corporate gifts':'#/gallery/samples',
-  'TV commercials (TVCs)':'#/work/phenix-poultry-one-egg-a-day-ovc','Online video ads (OVCs)':'#/work/omera-lpg-ovc-production','Motion graphics':'#/gallery/motion','Social media content':'#/gallery/graphic','Digital campaigns':'#/work/government-info-video-series',
-  'Product renders':'#/gallery/3d','Interior visualization':'#/gallery/3d','Building exteriors':'#/gallery/3d',
-  'Event planning':'#/gallery/events','Stage design':'#/gallery/events','Stand design & fabrication':'#/work/bridge-chemie-stall-fabrication-2024','Venue branding':'#/gallery/events','On-site setup':'#/work/bridge-chemie-exhibition-stall',
-  'Business websites':'https://www.thegreensbd.com/','Landing pages':'https://kinetik-next.vercel.app/','Mobile & desktop apps':'https://coffee-nine-brown.vercel.app/','Dashboards':'#/contact','Technical support':'#/contact'
+  'Brand strategy':'/work/nli-securities-brand-launch','Logos':'/gallery#logos','Packaging':'/gallery#packaging','Brochures':'/gallery#reports','Signage':'/gallery#production','Corporate gifts':'/gallery#samples',
+  'TV commercials (TVCs)':'/work/phenix-poultry-one-egg-a-day-ovc','Online video ads (OVCs)':'/work/omera-lpg-ovc-production','Motion graphics':'/gallery#motion','Social media content':'/gallery#graphic','Digital campaigns':'/work/government-info-video-series',
+  'Product renders':'/gallery#3d','Interior visualization':'/gallery#3d','Building exteriors':'/gallery#3d',
+  'Event planning':'/gallery#events','Stage design':'/gallery#events','Stand design & fabrication':'/work/bridge-chemie-stall-fabrication-2024','Venue branding':'/gallery#events','On-site setup':'/work/bridge-chemie-stall-fabrication',
+  'Business websites':'https://www.thegreensbd.com/','Landing pages':'https://kinetik-next.vercel.app/','Mobile & desktop apps':'https://coffee-nine-brown.vercel.app/','Dashboards':'/contact','Technical support':'/contact'
 };
 
 /* removed: NLI Securities case study */
 DATA.cases = DATA.cases.filter(function(c){ return c.slug !== 'nli-securities-brand-launch'; });
-DATA.tagLinks['Brand strategy'] = '#/gallery/logos';
+DATA.tagLinks['Brand strategy'] = '/gallery#logos';
 
 DATA.partnerNames.push(`Janata Bank`,`Dhaka Best Foods`,`True Onyx`,`Reliance Finance Limited`,`NTV`);
 DATA.partnerNames.push(`Greens BD`,`Spiggle & Theis`,`Paragon Hotel and Resort`,`re:tune`,`Hotel Star Pacific`,`Noorjahan Grand`,`Realterm`);
@@ -116,3 +116,42 @@ DATA.cases.push({ slug:`benson-hedges-golden-line-av`, name:`Benson & Hedges`, c
   resultsTitle:`A polished event presentation`,
   results:[`Produced the Golden Line opening event AV for Benson & Hedges.`,`Combined creative editing and visuals into one presentation.`,`Delivered an engaging piece for the event audience.`],
   ctaTitle:`Need an AV for your event?`, ctaText:`Opus produces event audio-visuals that make launches and openings feel polished and memorable.` });
+
+/* service pages: address, headline and copy */
+(function(){
+  var X = {
+    'Branding, Packaging & Print': { slug:'branding-packaging-print', gallery:['packaging','logos','reports'], cases:[], faq:[4,7,9],
+      h1:'Branding, packaging and print design in Dhaka.',
+      intro:'Opus creates logos, brand identities, packaging, brochures, annual reports and signage for companies across Bangladesh, and handles the printing and production too.',
+      body:[['Brand identity and logo design','We set the brand direction, design the logo and write the guidelines that keep every piece of communication consistent.'],
+            ['Packaging and label design','Boxes, labels and packaging systems, designed for the shelf and prepared for print.'],
+            ['Print, signage and corporate gifts','Brochures, annual reports, quarterly journals, signage and corporate gifts, with fabrication from our own factory and in-house woodwork.']] },
+    'Advertising & Digital Marketing': { slug:'advertising-digital-marketing', gallery:['graphic'], cases:['phenix-poultry-one-egg-a-day-ovc','omera-lpg-ovc-production','government-info-video-series','benson-hedges-golden-line-av'], faq:[5,6,2],
+      h1:'Advertising and digital marketing agency in Dhaka.',
+      intro:'Opus plans campaigns and produces TV commercials (TVCs), online video commercials (OVCs), motion graphics and social media content for brands in Bangladesh.',
+      body:[['TVC and OVC production','From concept and shoot to editing, motion graphics and final delivery. Our work includes the Phenix Poultry "One Egg a Day" campaign with Rangpur Riders players.'],
+            ['Social media content','Key visuals, posts, videos and campaign assets made for your brand, audience and platforms.'],
+            ['360-degree campaigns','Strategy, creative, design, production, launch and on-ground activation, coordinated by one team so the message stays the same everywhere.']] },
+    '3D Design & Visualization': { slug:'3d-visualization', gallery:['3d'], cases:[], faq:[7,4,9],
+      h1:'3D design and visualization in Dhaka.',
+      intro:'Opus makes realistic 3D renders of products, interiors, building exteriors and exhibition stands, so you can approve a design before anything is built.',
+      body:[['Product renders','Clean, realistic product images for packaging, advertising and online stores.'],
+            ['Interior and exterior visualization','Rooms and buildings shown with real materials, light and landscaping.'],
+            ['Exhibition stand visualization','See your stand from every angle before fabrication starts, like our interactive Watix Energy stand on the home page.']] },
+    'Events & Exhibition Stands': { slug:'events-exhibition-stands', gallery:['events'], cases:['bridge-chemie-stall-fabrication','orion-footwear-stall-decoration','bridge-chemie-stall-fabrication-2024'], faq:[3,2,7],
+      h1:'Exhibition stall design and event management in Dhaka.',
+      intro:'Opus designs, fabricates and installs exhibition stalls, and plans events, stages and venue branding across Dhaka and Bangladesh.',
+      body:[['Exhibition stall design and fabrication','We design the stand, build it and set it up on site. Past stalls include Bridge Chemie at DTG 2024 in ICCB, Bashundhara, and Orion Footwear at the Dhaka International Trade Fair 2015.'],
+            ['Event planning and stage design','Launches, corporate events and brand activations, from the first plan to the day itself.'],
+            ['Venue branding and on-site setup','Backdrops, signage and displays produced and installed by one team, with on-site coordination.']] },
+    'Websites, Apps & Software': { slug:'websites-apps-software', gallery:[], cases:[], faq:[7,8,9],
+      h1:'Website, app and software development in Dhaka.',
+      intro:'Opus designs and builds business websites, landing pages, mobile and desktop apps and dashboards, and supports them after launch.',
+      body:[['Business websites and landing pages','Fast sites that work on every screen and explain clearly what you do.'],
+            ['Mobile and desktop apps','Practical tools designed around how your team and customers work.'],
+            ['Dashboards and technical support','Admin panels and dashboards for daily work, plus updates and support after launch.']] }
+  };
+  DATA.services.forEach(function(s){ Object.assign(s, X[s.name]); });
+  var ALT = { graphic:'Graphic design and advertising by Opus Communications', logos:'Logo design by Opus Communications', reports:'Annual report and journal design by Opus Communications', packaging:'Packaging and label design by Opus Communications', '3d':'3D render by Opus Communications', motion:'Motion and video production by Opus Communications', events:'Events and exhibition work by Opus Communications', production:'Printing, signage and production by Opus Communications', factory:'Factory and wooden fabrication by Opus Communications', samples:'Corporate gift by Opus Communications' };
+  GAL_CATS.forEach(function(c){ c.alt = ALT[c.id]; });
+})();

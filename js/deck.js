@@ -1,13 +1,13 @@
 /* Service cards: a stack of project cards that keeps shuffling, like Kota's service panels */
 (function(){
-  var P = 'assets/portfolio/';
+  var P = '/assets/portfolio/';
   var DECKS = [
     ['deck/brand-01','deck/brand-02','deck/brand-03','deck/brand-04','deck/brand-05','deck/brand-06','deck/brand-07','deck/brand-08'],
     ['deck/ad-01','deck/ad-02','deck/ad-03','deck/ad-04','deck/ad-05','deck/ad-06'],
     ['deck/3d-01','deck/3d-02','deck/3d-03','deck/3d-04','deck/3d-05','deck/3d-06','deck/3d-07','deck/3d-08'],
     ['deck/events-01','deck/events-02','deck/events-03','deck/events-04','deck/events-05','deck/events-06','deck/events-07','deck/events-08','deck/events-09'],
     // websites, apps & software: video loop
-    'assets/portfolio/motion/website-loop.mp4?v=7'
+    '/assets/portfolio/motion/website-loop.mp4?v=7'
   ];
   // resting spots: [x%, y%, rotate deg, scale]; spot 0 is the front card
   var SLOTS = [[-6,10,-2,1],[-40,-26,-3,.9],[30,-36,2,.88],[44,2,3,.86],[-46,22,-4,.84],[6,-50,-1,.8],[-12,44,2,.82],[38,42,-2,.8]];
@@ -82,5 +82,5 @@
     });
   }
   build();
-  addEventListener('hashchange', function(){ requestAnimationFrame(function(){ requestAnimationFrame(build); }); });
+  addEventListener('opus:page', function(){ requestAnimationFrame(function(){ requestAnimationFrame(build); }); });
 })();
