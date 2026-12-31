@@ -167,3 +167,6 @@ html body .hdr::before{background:rgba(246,246,249,.62)!important}
 html body .hdr.on-dark::before{background:rgba(18,18,24,.66)!important}
 html body .hdr.on-dark .btn3d:not(#_):not(.is-on){background:rgba(255,255,255,.9)!important;color:#000}
 @media (min-width:350px) and (max-width:379px){.hdr-aaab b{display:inline}.hdr-actions .hdr-aaab{padding:4px 8px 4px 4px}}
+/* "Our services" heading: solid black */
+.svc-head .giant,.svc-head .giant *{color:#000!important}
+.svc-head .diag{stroke:#000!important;color:#000}
