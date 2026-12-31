@@ -126,3 +126,15 @@ main :is(.lm-track li,.stat)::after{display:none!important}
 .svc-other{padding-bottom:clamp(56px,7vw,110px)}.svc-other .tags{margin-top:18px}
 @media (max-width:900px){.svc-text{grid-template-columns:1fr}.svc-shots{grid-template-columns:1fr 1fr}}
 html body a.back{display:inline-flex!important;align-items:center;gap:.6em}
+
+/* greeting pop-up (js/promo.js) */
+.promo{position:fixed;inset:0;margin:auto;padding:0;border:0;background:none;width:min(92vw,640px,calc(100dvh - 48px));max-width:none;max-height:none;height:fit-content;overflow:visible;animation:promoIn .55s cubic-bezier(.22,1,.36,1) both}
+.promo img{display:block;width:100%;height:auto;border-radius:clamp(18px,2.4vw,28px);box-shadow:0 30px 80px -20px rgba(4,10,40,.55)}
+.promo::backdrop{background:rgba(8,12,28,.62);animation:promoFade .4s both}
+.promo-x{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#0a0e28;cursor:pointer;box-shadow:0 4px 14px rgba(4,10,40,.2)}
+.promo-x svg{width:20px;height:20px}
+.promo.out{opacity:0;transform:scale(.97);animation:none;transition:opacity .24s,transform .24s}
+.promo.out::backdrop{opacity:0;animation:none;transition:opacity .24s}
+@keyframes promoIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes promoFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.promo,.promo::backdrop{animation:none}}
