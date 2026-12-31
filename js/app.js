@@ -192,12 +192,29 @@ function route(y=0){
   bindFaqs(); bindApproach(); bindTestimonials(); bindGallery(); bindContact();
   stackCards = $$('#stack .svc-card');
   const hero = $('#hero'); if(hero) requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('in')));
+  lateVideo();
   if(y || !firstLoad) jump(y);
   if(location.hash) setTimeout(() => toSection(false), firstLoad ? 300 : 60);
   updateChrome(); updateStack();
   if(!firstLoad) dispatchEvent(new Event('opus:page'));
   firstLoad = false;
 }
+/* the small looping clip in the headline starts only after everything important has loaded */
+function lateVideo(){
+  const v = $('video[data-late]'); if(!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const go = () => { v.src = v.dataset.late; v.autoplay = true; const p = v.play(); if(p) p.catch(()=>{}); };
+  if(document.readyState === 'complete') go(); else addEventListener('load', () => setTimeout(go, 200), {once:true});
+}
+/* warm the first photo of a page as soon as someone points at or touches its link */
+const warmed = {};
+function warm(e){
+  const a = e.target.closest && e.target.closest('a[href^="/"]'); if(!a) return;
+  const p = a.pathname; if(warmed[p] || p === location.pathname || p.startsWith('/assets')) return; warmed[p] = 1;
+  const [x, y] = p.split('/').filter(Boolean), f = !x ? null : y ? {work:PAGES.case, services:PAGES.service}[x] : PAGES[x]; if(!f) return;
+  const m = /<img src="([^"]+)" alt="[^"]*" srcset="([^"]+)" sizes="([^"]+)" fetchpriority/.exec(f(y).html); if(!m) return;
+  const i = new Image(); i.sizes = m[3]; i.srcset = m[2]; i.src = m[1];
+}
+document.addEventListener('pointerover', warm, {passive:true}); document.addEventListener('touchstart', warm, {passive:true});
 /* smooth page change: fade/lift out, swap, fade/lift in */
 let pgBusy = null;
 function change(y){
@@ -209,7 +226,7 @@ function change(y){
     route(y);
     main.classList.remove('pg-out'); void main.offsetWidth; main.classList.add('pg-in');
     setTimeout(() => main.classList.remove('pg-in'), 900);
-  }, 230);
+  }, 150);
 }
 document.addEventListener('click', e => {
   if(e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

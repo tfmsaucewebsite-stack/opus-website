@@ -1,6 +1,12 @@
-/* Writes one finished HTML file per page, plus sitemap.xml and robots.txt. Run: node tools/build.mjs */
-import fs from 'fs'; import vm from 'vm'; import path from 'path'; import { execSync } from 'child_process';
-const root = path.resolve(import.meta.dirname, '..'), V = '7.3', rd = f => fs.readFileSync(path.join(root, f), 'utf8');
+/* Writes one finished HTML file per page, plus sitemap.xml and robots.txt. Run: cd tools && npm i && node build.mjs */
+import fs from 'fs'; import vm from 'vm'; import path from 'path'; import crypto from 'crypto'; import { transformSync } from 'esbuild';
+const root = path.resolve(import.meta.dirname, '..'), rd = f => fs.readFileSync(path.join(root, f), 'utf8');
+/* one small stylesheet and one small script, named by their content so browsers can keep them for good */
+const CSS = ['site','smooth','kota','deck','topnav','house3d','glass','clean'].map(f => `css/${f}.css`), JS = ['data.js', 'overrides.js', 'seo.js', 'pages.js', 'app.js', 'vendor/lenis.min.js', 'smooth.js', 'kota.js', 'deck.js', 'topnav.js', 'marquee.js', 'stats.js', 'booth3d.js', 'promo.js'].map(f => 'js/' + f);
+fs.rmSync(path.join(root, 'dist'), { recursive:true, force:true }); fs.mkdirSync(path.join(root, 'dist'));
+const pack = (list, ext, join) => { const { code } = transformSync(list.map(rd).join(join), { loader:ext, minify:true, minifyIdentifiers:ext === 'css', target:['es2019','safari14','chrome90'], legalComments:'none' }); const f = `/dist/site.${crypto.createHash('sha1').update(code).digest('hex').slice(0, 10)}.${ext}`; fs.writeFileSync(path.join(root, f), code); return f; };
+// the styles go straight into each page, which saves a round trip before anything can be drawn
+const css = transformSync(CSS.map(rd).join('\n'), { loader:'css', minify:true, target:['safari14','chrome90'], legalComments:'none' }).code.replace(/\.\.\/assets\//g, '/assets/').replace(/<\//g, '<\\/').trim(), js = pack(JS, 'js', '\n;');
 const els = {}, el = k => els[k] ||= { innerHTML:'', addEventListener(){} };
 const ctx = { window:{}, document:{ documentElement:{ classList:{ add(){} } }, querySelector:el, querySelectorAll:() => [] }, console };
 vm.runInNewContext(['data','overrides','seo','pages'].map(f => rd(`js/${f}.js`)).join('\n;') + '\n;renderChrome(); globalThis.X = {DATA,NAV,PAGES,SEO,GAL_CATS,SITE};', ctx);
@@ -25,7 +31,7 @@ ${found ? `<meta name="description" content="${q(m.desc)}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify({ '@context':'https://schema.org', '@graph':m.graph }).replace(/</g,'\\u003c')}</script>`;
   const fill = { HEAD:head, NAV:NAV.map(([h,l]) => `<a class="btn3d${p.startsWith(h) ? ' is-on' : ''}" href="${h}"${p.startsWith(h) ? ' aria-current="page"' : ''}>${l}</a>`).join(''), MENU:els['#menuNav'].innerHTML, PATH:found ? p : '404', MAIN:page(p).html, FOOTER:els['#footer'].innerHTML };
-  const out = tpl.replace(/<!--(HEAD|NAV|MENU|PATH|MAIN|FOOTER)-->/g, (_, k) => fill[k]).replaceAll('%V%', V);
+  const out = tpl.replace(/<!--(HEAD|NAV|MENU|PATH|MAIN|FOOTER)-->/g, (_, k) => fill[k]).replace('%CSS%', () => css).replace('%JS%', js);
   fs.mkdirSync(path.dirname(path.join(root, file)), { recursive:true }); fs.writeFileSync(path.join(root, file), out);
 }
 for(const d of ['work','services']) fs.rmSync(path.join(root, d), { recursive:true, force:true });

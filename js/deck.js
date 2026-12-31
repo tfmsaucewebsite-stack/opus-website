@@ -41,7 +41,7 @@
       }
       var cards = deck.map(function(src, k){
         var c = document.createElement('span'); c.className = 'deck-card';
-        c.innerHTML = '<img src="' + (/^https?:/.test(src) ? src : P + src + '.webp?v=5') + '" alt="" loading="lazy" decoding="async">';
+        c.innerHTML =  '<img src="' + P + src + '.webp?v=5" srcset="/assets/t/480/portfolio/' + src + '.webp?v=1 480w, /assets/t/960/portfolio/' + src + '.webp?v=1 960w" sizes="(max-width:1099px) 44vw, 23vw" alt="" loading="lazy" decoding="async">';
         m.appendChild(c); place(c, k, deck.length); return c;
       });
       // ambient background: a blurred copy of the front card fills the panel

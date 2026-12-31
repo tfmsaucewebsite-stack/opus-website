@@ -8,11 +8,16 @@ const pill = (href, label, solid=false) => `<a class="pill${solid?' pill-solid':
 const tel = p => `tel:${p.replace(/\s/g,'')}`;
 const PASTELS = ['var(--p1)','var(--p2)','var(--p3)','var(--p4)'];
 
+/* srcset for a photo: phones get a small copy (assets/t/, made by tools/thumbs.py), big screens the full one */
+const RS = (src, sizes) => { const m = /^\/assets\/((?:photos|work|portfolio|gallery)\/[^?]+\.webp)/.exec(src); return m ? ` srcset="/assets/t/480/${m[1]}?v=1 480w, /assets/t/960/${m[1]}?v=1 960w, ${src} 1600w" sizes="${sizes}"` : ''; };
+const LAZY = ' loading="lazy" decoding="async"', FIRST = ' fetchpriority="high"';
+const S_CARD = '(max-width:1099px) 46vw, 30vw', S_HALF = '(max-width:900px) 90vw, 45vw', S_WIDE = '92vw';
+
 /* ---------- shared blocks ---------- */
 function caseCard(c){
   return `<a class="case" href="/work/${c.slug}">
     <div class="case-bar"><span><i></i>${esc(c.name)}</span><span>${esc(c.date)}</span></div>
-    <div class="case-img"><img src="${c.img}" alt="${esc(c.title)}" loading="lazy" decoding="async"></div>
+    <div class="case-img"><img src="${c.img}" alt="${esc(c.title)}"${RS(c.img,S_CARD)}${LAZY}></div>
     <div class="case-body"><h3>${esc(c.title)}</h3><div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>
   </a>`;
 }
@@ -35,7 +40,7 @@ function faqList(items, idp){
 function ctaBlock(title=DATA.cta.title, text=DATA.cta.text, theme='dark'){
   return `<section class="section wrap ${theme==='dark'?'dark':''}" ${theme==='dark'?'data-theme="dark"':''}>
     <div class="cta">
-      <img src="${DATA.cta.img}" alt="" loading="lazy" decoding="async">
+      <img src="${DATA.cta.img}" alt=""${RS(DATA.cta.img,S_WIDE)}${LAZY}>
       <h2 class="h2">${esc(title)}</h2>
       <p>${esc(text)}</p>
       ${pill('/contact','Start a project',true)}
@@ -53,7 +58,7 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
   <section class="hero" id="hero">
     <p class="hero-type" aria-hidden="true">
       <span class="hero-line"><span>Thinking</span></span>
-      <span class="hero-line"><span><span class="hero-o"><video autoplay muted loop playsinline preload="metadata" poster="${A('photos/hero-o.webp')}"><source src="${DATA.heroVideo}" type="video/mp4"></video></span>n a</span></span>
+      <span class="hero-line"><span><span class="hero-o"><video muted loop playsinline preload="none" data-late="${DATA.heroVideo}" poster="${A('photos/hero-o.webp')}"></video></span>n a</span></span>
       <span class="hero-line"><span>large scale.</span></span>
     </p>
     <div class="hero-row">
@@ -88,7 +93,7 @@ PAGES.home = () => ({ title:`Opus Communications | Full-Service Marketing Agency
           <p>${esc(s.short)}</p>
           ${pill('/services/'+s.slug,'Find out more')}
         </div>
-        <div class="svc-media"><img src="${s.img}" alt="${esc(s.name)}" loading="lazy" decoding="async"></div>
+        <div class="svc-media"><img src="${s.img}" alt="${esc(s.name)}"${RS(s.img,S_HALF)}${LAZY}></div>
         <div class="veil"></div>
       </article>`).join('')}
     </div>
@@ -124,7 +129,7 @@ PAGES.services = () => ({ title:`Services | Opus Communications`, html:`
     <h1 class="page-title">Our services.</h1>
     <div class="row"><p class="lead">${esc(DATA.heroText)}</p>${pill('/contact','Start a project',true)}</div>
   </section>
-  <section class="wrap"><div class="wide-img" style="margin:0 0 clamp(16px,2vw,28px)"><img src="${A('photos/services-hero.webp')}" alt="Opus Communications creative services" loading="lazy" decoding="async"></div></section>
+  <section class="wrap"><div class="wide-img" style="margin:0 0 clamp(16px,2vw,28px)"><img src="${A('photos/services-hero.webp')}" alt="Opus Communications creative services"${RS(A('photos/services-hero.webp'),S_WIDE)}${FIRST}></div></section>
   <section class="wrap" style="padding-bottom:clamp(88px,11vw,170px)">
     <div class="svc-rows">
       ${DATA.services.map(s=>`
@@ -135,7 +140,7 @@ PAGES.services = () => ({ title:`Services | Opus Communications`, html:`
           <div><h3>What's included</h3><ul class="check">${s.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
           <div>${pill('/services/'+s.slug,'See this service')}</div>
         </div>
-        <div class="svc-media"><img src="${s.img}" alt="${esc(s.name)}" loading="lazy" decoding="async"></div>
+        <div class="svc-media"><img src="${s.img}" alt="${esc(s.name)}"${RS(s.img,S_HALF)}${LAZY}></div>
       </article>`).join('')}
     </div>
   </section>
@@ -169,14 +174,14 @@ PAGES.service = (slug) => {
         <ul class="check">${s.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
         <div><h3>Why it matters</h3><p>${esc(s.why)}</p></div>
       </div>
-      <div class="svc-media"><img src="${s.img}" alt="${esc(s.name)} by Opus Communications, Dhaka" decoding="async"></div>
+      <div class="svc-media"><img src="${s.img}" alt="${esc(s.name)} by Opus Communications, Dhaka"${RS(s.img,S_HALF)}${FIRST}></div>
     </article>
     <div class="svc-text">${s.body.map(([h,t])=>`<div><h2 class="h3">${esc(h)}</h2><p>${esc(t)}</p></div>`).join('')}</div>
   </section>
   ${cases.length||shots.length?`<section class="section wrap dark" data-theme="dark" aria-labelledby="sv-w">
     <h2 class="h2" id="sv-w" style="margin-bottom:clamp(24px,3vw,44px)">Selected work</h2>
     ${cases.length?`<div class="work-grid">${cases.map(caseCard).join('')}</div>`:''}
-    ${shots.length?`<div class="svc-shots">${shots.map(({g,it,k})=>`<a href="/gallery#${g.id}"><img src="${it.poster||it.src}" alt="${esc(g.alt||g.name)}, sample ${k+1}" loading="lazy" decoding="async"></a>`).join('')}</div>`:''}
+    ${shots.length?`<div class="svc-shots">${shots.map(({g,it,k})=>`<a href="/gallery#${g.id}"><img src="${it.poster||it.src}" alt="${esc(g.alt||g.name)}, sample ${k+1}"${RS(it.poster||it.src,"(max-width:900px) 46vw, 23vw")}${LAZY}></a>`).join('')}</div>`:''}
     <div class="work-more">${s.gallery.length?pill('/gallery#'+s.gallery[0],'See more in the gallery'):pill('/work','View all case studies')}</div>
   </section>`:''}
   <section class="section wrap" aria-labelledby="sv-q">
@@ -194,7 +199,7 @@ PAGES.about = () => ({ title:`About Us | Opus Communications`, html:`
       <p class="lead">${esc(DATA.about.lead)}</p>
       <div class="body"><p>${esc(DATA.about.history)}</p><p>${esc(DATA.about.closing)}</p><a class="aaab-badge" href="https://aaabangladesh.org/" target="_blank" rel="noopener" aria-label="Member of the Advertising Agencies Association of Bangladesh (AAAB)"><svg class="aaab-mark" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#e1251b" stroke-width="2.4" stroke-linejoin="miter"><path d="M5 37 L20 4 L35 37"/><path d="M11 37 L20 17 L29 37"/><path d="M16 37 L20 28 L24 37"/></g></svg><span><small>Official member</small><b>AAAB</b><em>Advertising Agencies Association of Bangladesh</em></span></a></div>
     </div>
-    <div class="wide-img"><img src="${A('photos/about-meeting-room.webp')}" alt="Opus team workshop" loading="lazy" decoding="async"></div>
+    <div class="wide-img"><img src="${A('photos/about-meeting-room.webp')}" alt="Opus team workshop"${RS(A('photos/about-meeting-room.webp'),S_WIDE)}${FIRST}></div>
   </section>
   <section class="wrap" aria-label="Opus in numbers">${statCards(DATA.about.stats)}</section>
   <section class="section wrap" aria-label="Mission and vision">
@@ -214,7 +219,7 @@ PAGES.work = () => ({ title:`Case Studies & Portfolio | Opus Communications`, ht
   <section class="page-hero">
     <h1 class="page-title">Our success stories.</h1>
     <p class="lead">Discover selected brand, exhibition, production, and communication projects from Opus.</p>
-    <div class="wide-img"><img src="${A('photos/case-studies-hero.webp')}" alt="Opus team at work" loading="lazy" decoding="async"></div>
+    <div class="wide-img"><img src="${A('photos/case-studies-hero.webp')}" alt="Opus team at work"${RS(A('photos/case-studies-hero.webp'),S_WIDE)}${FIRST}></div>
   </section>
   <section class="section wrap dark" data-theme="dark" aria-label="Case studies">
     <div class="work-grid">${DATA.cases.map(caseCard).join('')}</div>
@@ -239,7 +244,7 @@ PAGES.case = (slug) => {
       <div><dt>Date</dt><dd>${esc(c.date)}</dd></div>
     </dl>
   </section>
-  <section class="wrap"><div class="cs-img"><img src="${c.img}" alt="${esc(c.title)}" loading="lazy" decoding="async"></div></section>
+  <section class="wrap"><div class="cs-img"><img src="${c.img}" alt="${esc(c.title)}"${RS(c.img,S_WIDE)}${FIRST}></div></section>
   ${c.quote?`<section class="section wrap">
     <figure><blockquote class="pull">“${esc(c.quote[0])}”</blockquote><figcaption class="pull-by"><b>${esc(c.quote[1])}</b>${esc(c.quote[2])}</figcaption></figure>
   </section>`:''}
@@ -284,7 +289,7 @@ PAGES.gallery = () => { const PREV=8; return { title:`Gallery | Opus Communicati
         <div><h2 class="h2" id="galh-${c.id}">${esc(c.name)}</h2><p>${esc(c.desc)}</p></div>
         <span class="gal-count">${c.items.length} ${c.items.length===1?'piece':'pieces'}</span>
       </header>
-      <div class="gal-grid">${c.items.map((it,k)=>{const o=typeof it==='string'?{src:it}:it; const more=k>=PREV?' gal-more':''; return o.video?`<button class="gal-item gal-photo gal-video${more}" data-video="${o.src}" data-src="${o.poster}" data-cap="${esc(c.name)} · ${k+1} of ${c.items.length}" aria-label="Play ${esc(c.name)} video ${k+1}"><video src="${o.src}" poster="${o.poster}" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="gal-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>`:`<button class="gal-item${o.photo?' gal-photo':''}${more}" data-src="${o.src}" data-cap="${esc(c.name)} · ${k+1} of ${c.items.length}" aria-label="Open ${esc(c.name)} image ${k+1}"><img src="${o.src}" alt="${esc(c.alt||c.name)}, sample ${k+1}" loading="lazy" decoding="async"></button>`}).join('')}</div>
+      <div class="gal-grid">${c.items.map((it,k)=>{const o=typeof it==='string'?{src:it}:it; const more=k>=PREV?' gal-more':''; return o.video?`<button class="gal-item gal-photo gal-video${more}" data-video="${o.src}" data-src="${o.poster}" data-cap="${esc(c.name)} · ${k+1} of ${c.items.length}" aria-label="Play ${esc(c.name)} video ${k+1}"><video src="${o.src}" poster="${o.poster.replace('/assets/','/assets/t/480/')}" muted loop playsinline preload="none" aria-hidden="true"></video><span class="gal-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>`:`<button class="gal-item${o.photo?' gal-photo':''}${more}" data-src="${o.src}" data-cap="${esc(c.name)} · ${k+1} of ${c.items.length}" aria-label="Open ${esc(c.name)} image ${k+1}"><img src="${o.src}" alt="${esc(c.alt||c.name)}, sample ${k+1}"${RS(o.src,"(max-width:640px) 46vw, 260px")}${LAZY}></button>`}).join('')}</div>
       ${c.items.length>PREV?`<button class="pill gal-toggle" type="button" aria-expanded="false" data-more="${c.items.length-PREV}">Show all ${c.items.length}</button>`:''}
     </section>`).join('')}
   </div>
@@ -346,7 +351,7 @@ function renderChrome(){
   $('#menuNav').innerHTML = [...NAV,[`/contact`,`Contact`]].map(([h,l])=>`<a href="${h}">${l}</a>`).join('');
   $('#footer').innerHTML = `
     <div class="ft-top">
-      <img src="${A('logo-white.png')}" alt="Opus Communications" width="190" height="56">
+      <img src="/assets/logo-white.png" alt="Opus Communications" width="190" height="56">
       <div class="ft-mail"><a href="mailto:opusbd1@gmail.com">opusbd1@gmail.com</a>
         <button class="round copy-btn" id="copyMail" aria-label="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span class="done">Copied</span></button>
       </div>
