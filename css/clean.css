@@ -138,3 +138,32 @@ html body a.back{display:inline-flex!important;align-items:center;gap:.6em}
 @keyframes promoIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes promoFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.promo,.promo::backdrop{animation:none}}
+
+/* AAAB membership, beside Contact us */
+.hdr-actions .hdr-aaab{align-self:center;flex:none;gap:10px;padding:5px 14px 5px 6px;border-radius:14px;color:#111;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(10,14,40,.08);-webkit-backdrop-filter:none;backdrop-filter:none;transition:color .3s,background .3s,border-color .3s}
+.hdr-aaab:hover{transform:none}
+.hdr-aaab .aaab-mark{width:32px;height:32px}
+.hdr-aaab small{font-size:.64rem}.hdr-aaab b{font-size:.92rem}.hdr-aaab em{font-size:.66rem;white-space:nowrap}
+.hdr.on-dark .hdr-aaab{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);box-shadow:none}
+@media (max-width:1279px){.hdr-aaab em{display:none}}
+@media (max-width:699px){
+  .hdr-actions{gap:8px!important}
+  .hdr-actions .hdr-aaab{gap:5px;padding:4px 8px 4px 4px;height:44px;border-radius:22px}
+  .hdr-aaab .aaab-mark{width:28px;height:28px;border-radius:50%;padding:4px}
+  .hdr-aaab small{display:none}.hdr-aaab b{font-size:.74rem}
+  .hdr-actions .pill{padding:0 14px!important;font-size:.86rem!important;gap:.4em}
+}
+@media (max-width:379px){.hdr-aaab b{display:none}.hdr-actions .hdr-aaab{padding:4px;height:40px}}
+@media (max-width:480px){
+  .hdr .hdr-actions .pill svg{display:none}
+  .hdr .hdr-actions .pill,.hdr .hdr-actions .pill .kb-in{padding-inline:14px!important;min-width:0}
+  .hdr .hdr-actions .pill.kb{padding:0!important}
+  .hdr{column-gap:8px}
+}
+/* header: the entrance animation must not linger, or the browser drops the glass blur */
+.hdr{animation:hdrIn .9s cubic-bezier(.16,1,.3,1) .1s backwards;will-change:auto!important}
+@keyframes hdrIn{from{transform:translateY(-120%)}}
+html body .hdr::before{background:rgba(246,246,249,.62)!important}
+html body .hdr.on-dark::before{background:rgba(18,18,24,.66)!important}
+html body .hdr.on-dark .btn3d:not(#_):not(.is-on){background:rgba(255,255,255,.9)!important;color:#000}
+@media (min-width:350px) and (max-width:379px){.hdr-aaab b{display:inline}.hdr-actions .hdr-aaab{padding:4px 8px 4px 4px}}

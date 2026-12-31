@@ -1,6 +1,6 @@
 /* Writes one finished HTML file per page, plus sitemap.xml and robots.txt. Run: node tools/build.mjs */
 import fs from 'fs'; import vm from 'vm'; import path from 'path'; import { execSync } from 'child_process';
-const root = path.resolve(import.meta.dirname, '..'), V = '7.1', rd = f => fs.readFileSync(path.join(root, f), 'utf8');
+const root = path.resolve(import.meta.dirname, '..'), V = '7.2', rd = f => fs.readFileSync(path.join(root, f), 'utf8');
 const els = {}, el = k => els[k] ||= { innerHTML:'', addEventListener(){} };
 const ctx = { window:{}, document:{ documentElement:{ classList:{ add(){} } }, querySelector:el, querySelectorAll:() => [] }, console };
 vm.runInNewContext(['data','overrides','seo','pages'].map(f => rd(`js/${f}.js`)).join('\n;') + '\n;renderChrome(); globalThis.X = {DATA,NAV,PAGES,SEO,GAL_CATS,SITE};', ctx);
