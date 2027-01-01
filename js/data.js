@@ -16,7 +16,7 @@ const DATA = {
   mapUrl: `https://maps.google.com/?q=596%2FC%20Khilgaon%2C%20Road%202%2C%20Dhaka%201219`,
   // Social links are "#" on the current opusbd.com too — replace with real profile URLs.
   socials: [[`Instagram`,`#`],[`Facebook`,`#`],[`LinkedIn`,`#`],[`Twitter (X)`,`#`]],
-  footerAbout: `Opus Communications is a full-service marketing agency creating brand strategy, design, campaigns, events, exhibitions, production, and digital communication.`,
+  footerAbout: `Opus Communications (Opus BD) is a full-service marketing agency creating brand strategy, design, campaigns, events, exhibitions, production, and digital communication.`,
   sectors: [`Corporate`,`Financial`,`Industrial`,`Government`,`Consumer`,`Events & exhibitions`],
   heroVideo: `https://framerusercontent.com/assets/wgHWlu6sTglBDJ9jxgyB4tfvEY.mp4`,
   tagline: `Opus Communications: full-service advertising and marketing agency in Dhaka, Bangladesh`,
