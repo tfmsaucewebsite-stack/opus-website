@@ -3,13 +3,13 @@ const SITE = 'https://opusbd.com';
 const SEO = (() => {
   const B = ' | Opus Communications';
   const P = {
-    '/': ['Opus Communications (Opus BD): Advertising Agency in Dhaka', 'Opus Communications (Opus BD) is a full-service advertising agency in Dhaka since 2012: branding, TVC and OVC, digital marketing, events, stalls and 3D.'],
-    '/about': ['About Us: Advertising Agency in Dhaka Since 2012'+B, 'Opus Communications (Opus BD) is a Dhaka advertising agency founded on 1 July 2012 and a member of AAAB. Meet the teams behind our strategy, creative and production.'],
+    '/': ['Opus BD: Opus Communications, Advertising Agency in Dhaka', 'Opus BD (Opus Communications) is a full-service advertising agency in Dhaka since 2012: branding, TVC and OVC, digital marketing, events, stalls and 3D.'],
+    '/about': ['About Opus BD: Dhaka Advertising Agency Since 2012'+B, 'Opus Communications (Opus BD) is a Dhaka advertising agency founded on 1 July 2012 and a member of AAAB. Meet the teams behind our strategy, creative and production.'],
     '/services': ['Branding, Advertising, Events & 3D Services'+B, 'Branding, packaging, advertising, digital marketing, 3D visualization, exhibition stands, events, websites and apps from one full-service agency in Dhaka.'],
     '/work': ['Our Work: Campaigns, Stalls & Videos'+B, 'Case studies from Opus Communications: Phenix Poultry, Omera LPG, Bridge Chemie, Orion Footwear, Benson & Hedges and government info videos.'],
     '/gallery': ['Gallery: Design, Packaging, Events & 3D Work'+B, 'Browse our graphic design, logos, packaging, 3D renders, videos, exhibition stalls, printing and corporate gifts made for brands in Bangladesh.'],
     '/faqs': ['FAQs: Working With Our Agency'+B, 'Answers about our services, clients, 360-degree campaigns, exhibition stalls, video production and how to start a project with Opus Communications.'],
-    '/contact': ['Contact Us: Agency in Mohakhali DOHS, Dhaka'+B, 'Contact Opus Communications: +880 1711 387708, opusbd1@gmail.com, or visit R-4, H-145 (4th floor), Mohakhali DOHS, Dhaka-1212.'],
+    '/contact': ['Contact Opus BD in Mohakhali DOHS, Dhaka'+B, 'Contact Opus BD (Opus Communications): +880 1711 387708, opusbd1@gmail.com, or visit R-4, H-145 (4th floor), Mohakhali DOHS, Dhaka-1212.'],
     '/services/branding-packaging-print': ['Branding, Logo & Packaging Design in Dhaka'+B, 'Logo design, brand identity, packaging, brochures, annual reports, signage and corporate gifts in Dhaka, with printing and in-house production.'],
     '/services/advertising-digital-marketing': ['TVC, OVC & Digital Marketing Agency, Dhaka'+B, 'TV commercials, online video ads, motion graphics, social media content and 360-degree campaigns for brands in Bangladesh.'],
     '/services/3d-visualization': ['3D Visualization & Rendering in Dhaka'+B, 'Realistic 3D renders of products, interiors, building exteriors and exhibition stands in Dhaka. See and approve your design before it is built.'],

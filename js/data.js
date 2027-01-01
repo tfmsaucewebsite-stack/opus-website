@@ -19,7 +19,7 @@ const DATA = {
   footerAbout: `Opus Communications (Opus BD) is a full-service marketing agency creating brand strategy, design, campaigns, events, exhibitions, production, and digital communication.`,
   sectors: [`Corporate`,`Financial`,`Industrial`,`Government`,`Consumer`,`Events & exhibitions`],
   heroVideo: `https://framerusercontent.com/assets/wgHWlu6sTglBDJ9jxgyB4tfvEY.mp4`,
-  tagline: `Opus Communications: full-service advertising and marketing agency in Dhaka, Bangladesh`,
+  tagline: `Opus BD (Opus Communications): full-service advertising and marketing agency in Dhaka, Bangladesh`,
   heroText: `Opus Communications helps brands move from idea to strategy, design, activation, production, and delivery through complete 360-degree creative communication.`,
   who: `Opus Communications began its journey on July 1, 2012, building brand stories, creative assets, and marketing communication that help organizations connect with their audiences.`,
   stats: [
@@ -160,7 +160,7 @@ const DATA = {
   partners: Array.from({length:30},(_,i)=>A(`partners/partner-${String(i+1).padStart(2,'0')}.webp`)),
   partnerNames: [`Aakash Group`,`ABC`,`Akter Properties`,`Amader Shomoy`,`Arrow Tempered Glass`,`Aviva Finance`,`Bangladesh Open University`,`Bank Alfalah`,`BLFCA`,`Bridge Chemie`,`Crown Cement`,`Edison Group`,`GNOBB`,`Janata Capital and Investment`,`Lal Teer`,`McDonald Bangladesh`,`Modus Health Technologies`,``,`NLI Securities`,`Omera LPG`,`Orion Footwear`,`Orion Pharma`,`Palli Karma-Sahayak Foundation`,`Popular`,``,`Runner`,`Seven Rings Cement`,`Shepherd Group`,``,`UCEP Bangladesh`],
   about: {
-    lead: `Opus is a Latin word meaning an artistic work, especially one on a large scale. Opus Communications carries that idea into every brand, campaign, event, exhibition, and production assignment we create.`,
+    lead: `Opus is a Latin word meaning an artistic work, especially one on a large scale. Opus Communications, also known as Opus BD, carries that idea into every brand, campaign, event, exhibition, and production assignment we create.`,
     history: `We started our journey on July 1, 2012, with a dynamic professional team and a focus on serving the entire brand. Today, Opus works across logo design, marketing materials, brand guidelines, product design, packaging, e-commerce, event management, exhibition work, promotional items, and production.`,
     closing: `New look, same vision — welcome to the future of Opus Communications.`,
     missionTitle: `Built for brand communication.`,
